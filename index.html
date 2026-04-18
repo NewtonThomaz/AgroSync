@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NextGen - Gestão Agrícola</title>
+    <title>AgroSynk - Gestão Agrícola</title>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -29,10 +29,10 @@
     <!-- FontAwesome Icons -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 
-    <!-- Chart.js para os gráficos (Categoria 5 e 7) -->
+    <!-- Chart.js para os gráficos -->
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-    <!-- Leaflet CSS & JS para Mapas (Categoria 4) -->
+    <!-- Leaflet CSS & JS para Mapas -->
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
@@ -283,6 +283,18 @@
             color: #fed7aa !important;
         }
 
+        html.dark .bg-blue-50 {
+            background-color: #1e3a8a !important;
+            border-color: #1e3a8a !important;
+            color: #bfdbfe !important;
+        }
+
+        html.dark .bg-purple-50 {
+            background-color: #4c1d95 !important;
+            border-color: #4c1d95 !important;
+            color: #e9d5ff !important;
+        }
+
         /* Filtro mágico para o Mapa ficar escuro */
         html.dark .leaflet-layer,
         html.dark .leaflet-control-zoom-in,
@@ -297,7 +309,7 @@
 
     <div class="app-container flex h-screen w-full overflow-hidden">
 
-        <!-- MENU LATERAL (SIDEBAR) - ADAPTADO PARA DESKTOP -->
+        <!-- MENU LATERAL (SIDEBAR) -->
         <div id="overlay" onclick="toggleMenu()"
             class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden opacity-0 md:hidden"></div>
         <aside id="sidebar"
@@ -357,7 +369,7 @@
             class="flex-1 flex flex-col h-full overflow-y-auto relative w-full bg-gray-50 dark:bg-slate-900">
 
             <!-- ========================================== -->
-            <!-- ECRÃ DE LOGIN (CAT 6 E 8)                  -->
+            <!-- ECRÃ 1: LOGIN                              -->
             <!-- ========================================== -->
             <main id="screen-login" class="screen active bg-white z-50" style="padding-bottom: 0;">
                 <div class="min-h-screen flex flex-col items-center justify-center p-6">
@@ -367,64 +379,54 @@
                                 class="w-24 h-24 rounded-full border-4 border-brand flex items-center justify-center mb-4">
                                 <i class="fas fa-seedling text-brand text-5xl"></i>
                             </div>
-                            <h1 class="font-bold text-3xl tracking-tight text-gray-800">NEXT<span
-                                    class="text-brand">GEN</span></h1>
+                            <h1 class="font-bold text-3xl tracking-tight text-gray-800">AGRO<span
+                                    class="text-brand">SYNK</span></h1>
                             <p class="text-[10px] font-semibold text-gray-400 uppercase tracking-widest mt-1">
                                 Agricultural Technology</p>
                         </div>
-
                         <form onsubmit="realizarLogin(event)" class="space-y-4 text-left">
                             <div class="relative">
                                 <i class="far fa-user absolute left-4 top-[1.1rem] text-gray-400 text-lg"></i>
                                 <input type="email" id="login-email" required placeholder="Email"
-                                    class="w-full pl-12 border border-gray-300 rounded-full py-4 pr-4 focus:ring-2 focus:ring-brand focus:border-brand outline-none transition-all"
+                                    class="w-full pl-12 border border-gray-300 rounded-full py-4 pr-4 focus:ring-2 focus:ring-brand focus:border-brand outline-none transition-all dark:bg-slate-800 dark:border-slate-700 dark:text-white"
                                     value="newton@gmail.com">
                             </div>
                             <div class="relative">
                                 <i class="fas fa-lock absolute left-4 top-[1.1rem] text-gray-400 text-lg"></i>
                                 <input type="password" id="login-senha" required placeholder="Senha"
-                                    class="w-full pl-12 pr-12 border border-gray-300 rounded-full py-4 focus:ring-2 focus:ring-brand focus:border-brand outline-none transition-all"
+                                    class="w-full pl-12 pr-12 border border-gray-300 rounded-full py-4 focus:ring-2 focus:ring-brand focus:border-brand outline-none transition-all dark:bg-slate-800 dark:border-slate-700 dark:text-white"
                                     value="Senha@123">
                                 <button type="button" onclick="togglePassword('login-senha', 'login-eye')"
-                                    class="absolute right-4 top-[1.1rem] text-gray-400 hover:text-brand text-lg">
-                                    <i id="login-eye" class="far fa-eye"></i>
-                                </button>
+                                    class="absolute right-4 top-[1.1rem] text-gray-400 hover:text-brand text-lg"><i
+                                        id="login-eye" class="far fa-eye"></i></button>
                             </div>
-
                             <button type="submit"
-                                class="w-full bg-brand text-white font-bold py-4 rounded-full shadow-lg hover:bg-brandDark hover:shadow-xl transition-all mt-6">
-                                Entrar
-                            </button>
+                                class="w-full bg-brand text-white font-bold py-4 rounded-full shadow-lg hover:bg-brandDark hover:shadow-xl transition-all mt-6">Entrar</button>
                         </form>
-
-                        <p class="mt-8 text-sm text-gray-600">
-                            Ainda não possui uma conta? <a href="#" onclick="navigate('register')"
-                                class="text-brand font-bold hover:underline">Criar conta</a>
-                        </p>
+                        <p class="mt-8 text-sm text-gray-600">Ainda não possui uma conta? <a href="#"
+                                onclick="navigate('register')" class="text-brand font-bold hover:underline">Criar
+                                conta</a></p>
                     </div>
                 </div>
             </main>
 
             <!-- ========================================== -->
-            <!-- ECRÃ DE REGISTO (CAT 6)                    -->
+            <!-- ECRÃ 2: REGISTO                            -->
             <!-- ========================================== -->
             <main id="screen-register" class="screen bg-brand z-50" style="padding-bottom: 0;">
                 <div class="min-h-screen flex flex-col items-center justify-center p-6">
                     <div class="w-full max-w-sm">
                         <button onclick="navigate('login')"
-                            class="text-white mb-6 text-xl hover:text-brandLight transition">
-                            <i class="fas fa-arrow-left"></i>
-                        </button>
-
+                            class="text-white mb-6 text-xl hover:text-brandLight transition"><i
+                                class="fas fa-arrow-left"></i></button>
                         <div class="flex flex-col items-center justify-center mb-8 text-center">
                             <div
                                 class="w-20 h-20 rounded-full border-2 border-white flex items-center justify-center mb-2 bg-white text-brand">
                                 <i class="fas fa-seedling text-4xl"></i>
                             </div>
-                            <h1 class="font-bold text-2xl tracking-tight text-white">NEXT<span
-                                    class="text-brandLight opacity-80">GEN</span></h1>
+                            <h1 class="font-bold text-2xl tracking-tight text-white">AGRO<span
+                                    class="text-brandLight opacity-80">SYNK</span></h1>
                         </div>
-
                         <form onsubmit="realizarRegisto(event)" class="space-y-4">
                             <div class="relative">
                                 <i
@@ -445,12 +447,10 @@
                                     class="w-full pl-12 pr-12 border border-white/30 bg-transparent text-white placeholder-white/70 rounded-full py-4 focus:ring-2 focus:ring-white outline-none transition-all"
                                     onkeyup="validarSenha()">
                                 <button type="button" onclick="togglePassword('reg-senha', 'reg-eye')"
-                                    class="absolute right-4 top-[1.1rem] text-white/70 hover:text-white text-lg">
-                                    <i id="reg-eye" class="far fa-eye"></i>
-                                </button>
+                                    class="absolute right-4 top-[1.1rem] text-white/70 hover:text-white text-lg"><i
+                                        id="reg-eye" class="far fa-eye"></i></button>
                             </div>
 
-                            <!-- Validação de Senha -->
                             <div id="password-rules"
                                 class="bg-brandDark/50 rounded-xl p-3 text-[10px] text-white/80 space-y-1 hidden">
                                 <p class="font-semibold mb-1 text-white">A senha deve conter:</p>
@@ -467,11 +467,9 @@
                                 <input type="password" id="reg-senha-conf" required placeholder="Confirme a senha"
                                     class="w-full pl-12 pr-12 border border-white/30 bg-transparent text-white placeholder-white/70 rounded-full py-4 focus:ring-2 focus:ring-white outline-none transition-all">
                             </div>
-
                             <button type="submit"
-                                class="w-full bg-white text-brand font-bold py-4 rounded-full shadow-lg hover:bg-gray-100 transition-all mt-2">
-                                Criar Conta
-                            </button>
+                                class="w-full bg-white text-brand font-bold py-4 rounded-full shadow-lg hover:bg-gray-100 transition-all mt-2">Criar
+                                Conta</button>
                         </form>
                     </div>
                 </div>
@@ -486,8 +484,8 @@
                 </button>
                 <div class="flex items-center gap-2">
                     <i class="fas fa-seedling text-brand text-2xl"></i>
-                    <span class="font-bold text-xl tracking-tight text-gray-800">NEXT<span
-                            class="text-brand">GEN</span></span>
+                    <span class="font-bold text-xl tracking-tight text-gray-800">AGRO<span
+                            class="text-brand">SYNK</span></span>
                 </div>
                 <button onclick="navigate('notificacoes')"
                     class="text-gray-400 relative hover:text-brand transition-colors">
@@ -497,7 +495,7 @@
             </header>
 
             <!-- ========================================== -->
-            <!-- ECRÃ 1: DASHBOARD (CATEGORIA 5)            -->
+            <!-- ECRÃ 3: DASHBOARD (INÍCIO)                 -->
             <!-- ========================================== -->
             <main id="screen-dashboard" class="screen p-6 md:p-10">
                 <div class="mb-6">
@@ -517,7 +515,7 @@
                     </div>
                 </div>
 
-                <!-- KPIs Baseados no PDF (Cat 5) -->
+                <!-- KPIs Baseados no PDF -->
                 <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-8">
                     <div
                         class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-center items-center text-center">
@@ -528,13 +526,13 @@
                     <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-center items-center text-center cursor-pointer hover:bg-gray-50 transition"
                         onclick="navigate('talhoes')">
                         <span class="text-xs text-gray-500 uppercase font-semibold tracking-wider">Talhões</span>
-                        <span class="text-xl font-bold text-gray-800 mt-1">3 <span
+                        <span class="text-xl font-bold text-gray-800 mt-1">2 <span
                                 class="text-sm text-gray-500">ativos</span></span>
                     </div>
                     <div
                         class="bg-white p-4 rounded-2xl shadow-sm border border-brandLight bg-brandLight/30 flex flex-col justify-center items-center text-center">
                         <span class="text-xs text-brandDark uppercase font-semibold tracking-wider">Custo Total</span>
-                        <span class="text-lg font-bold text-gray-800 mt-1">€ 45k</span>
+                        <span class="text-lg font-bold text-gray-800 mt-1">R$ 45k</span>
                     </div>
                     <div
                         class="bg-white p-4 rounded-2xl shadow-sm border border-brandLight bg-brandLight/30 flex flex-col justify-center items-center text-center">
@@ -544,18 +542,90 @@
                     </div>
                 </div>
 
-                <!-- Gráfico: Comparação Planeado vs Real -->
-                <div class="bg-white p-5 md:p-8 rounded-2xl shadow-sm border border-gray-100 mb-8">
-                    <div class="flex justify-between items-center mb-4">
-                        <h3 class="font-semibold text-gray-800">Produtividade (Sc/ha)</h3>
-                        <select class="text-xs border-none bg-gray-50 text-gray-600 rounded-lg py-1 px-2 outline-none">
-                            <option>Soja</option>
-                            <option>Milho</option>
-                        </select>
-                    </div>
-                    <div class="h-48 w-full relative">
-                        <canvas id="prodChart"></canvas>
-                    </div>
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                    <!-- Gráfico: Projeção de Produtividade -->
+                    <article
+                        class="bg-white p-5 md:p-8 rounded-2xl shadow-sm border border-gray-100 lg:col-span-2 flex flex-col">
+                        <header
+                            class="flex justify-between items-start md:items-center mb-4 flex-col md:flex-row gap-3">
+                            <hgroup>
+                                <h3 class="font-semibold text-gray-800">Desempenho da Safra Atual <span
+                                        class="text-xs font-normal text-gray-500">(Sacas/ha)</span></h3>
+                                <p class="text-[10px] text-gray-400 mt-1"><i class="fas fa-info-circle text-brand"></i>
+                                    A <strong>Meta</strong> é definida no plantio. A <strong>Projeção</strong> baseia-se
+                                    nos sensores e manejo atual.</p>
+                            </hgroup>
+                            <select
+                                class="text-xs border border-gray-200 bg-gray-50 text-gray-600 rounded-lg py-1.5 px-3 outline-none dark:bg-slate-800 dark:border-slate-700 dark:text-white font-medium">
+                                <option>Visão Geral (Todas Culturas)</option>
+                                <option>Soja</option>
+                                <option>Milho</option>
+                            </select>
+                        </header>
+                        <div class="h-48 w-full relative grow">
+                            <canvas id="prodChart"></canvas>
+                        </div>
+                        <footer class="mt-6 pt-4 border-t border-gray-50 flex items-start gap-3 dark:border-slate-800">
+                            <i class="fas fa-lightbulb text-brand mt-0.5 text-lg"></i>
+                            <p class="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">
+                                <strong>Insight:</strong> A projeção do <em>Talhão Norte</em> aponta uma quebra de 3
+                                sc/ha em relação à meta inicial devido ao <strong>estresse hídrico</strong> severo
+                                detectado ontem. Recomenda-se ajustar a próxima operação de irrigação.
+                            </p>
+                        </footer>
+                    </article>
+
+                    <!-- Status das Operações Recentes -->
+                    <article class="bg-white p-5 md:p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col">
+                        <header class="flex justify-between items-center mb-6">
+                            <hgroup>
+                                <h3 class="font-semibold text-gray-800">Operações Recentes</h3>
+                                <p class="text-[10px] text-gray-400">Atividades em andamento</p>
+                            </hgroup>
+                            <button onclick="navigate('operacoes')"
+                                class="text-xs text-brand font-bold hover:underline bg-brandLight px-2 py-1 rounded">Ver
+                                todas</button>
+                        </header>
+                        <ul class="space-y-5 grow">
+                            <li class="flex items-center gap-3">
+                                <div
+                                    class="w-10 h-10 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center shrink-0 border border-blue-100 dark:bg-slate-800 dark:border-slate-700">
+                                    <i class="fas fa-flask text-sm"></i>
+                                </div>
+                                <div class="grow">
+                                    <p class="text-sm font-bold text-gray-800 leading-tight">Pulverização</p>
+                                    <p class="text-[10px] text-gray-500 font-medium">Talhão Norte • Fungicida</p>
+                                </div>
+                                <span
+                                    class="text-[9px] font-bold text-blue-700 bg-blue-100 px-2 py-1 rounded uppercase tracking-wider">Em
+                                    curso</span>
+                            </li>
+                            <li class="flex items-center gap-3">
+                                <div
+                                    class="w-10 h-10 rounded-full bg-red-50 text-red-600 flex items-center justify-center shrink-0 border border-red-100 dark:bg-slate-800 dark:border-slate-700">
+                                    <i class="fas fa-seedling text-sm"></i>
+                                </div>
+                                <div class="grow">
+                                    <p class="text-sm font-bold text-gray-800 leading-tight">Plantio (Milho)</p>
+                                    <p class="text-[10px] text-gray-500 font-medium">Talhão Vale</p>
+                                </div>
+                                <span
+                                    class="text-[9px] font-bold text-red-700 bg-red-100 px-2 py-1 rounded uppercase tracking-wider">Atrasada</span>
+                            </li>
+                            <li class="flex items-center gap-3 opacity-60">
+                                <div
+                                    class="w-10 h-10 rounded-full bg-gray-50 text-gray-500 flex items-center justify-center shrink-0 border border-gray-200 dark:bg-slate-800 dark:border-slate-700">
+                                    <i class="fas fa-check text-sm"></i>
+                                </div>
+                                <div class="grow">
+                                    <p class="text-sm font-bold text-gray-800 leading-tight line-through">Adubação</p>
+                                    <p class="text-[10px] text-gray-500 font-medium">Talhão Norte</p>
+                                </div>
+                                <span
+                                    class="text-[9px] font-bold text-gray-500 bg-gray-200 px-2 py-1 rounded uppercase tracking-wider">Concluída</span>
+                            </li>
+                        </ul>
+                    </article>
                 </div>
 
                 <button onclick="navigate('novo-talhao')"
@@ -565,32 +635,33 @@
             </main>
 
             <!-- ========================================== -->
-            <!-- ECRÃ 2: LISTA DE TALHÕES (CATEGORIA 1)     -->
+            <!-- ECRÃ 4: LISTA DE TALHÕES                   -->
             <!-- ========================================== -->
             <main id="screen-talhoes" class="screen bg-gray-50 min-h-screen">
-                <div
+                <header
                     class="p-6 pb-4 bg-white shadow-sm border-b border-gray-100 flex items-center justify-between sticky top-0 md:px-10 z-20">
                     <h2 class="text-xl font-bold text-gray-800">Meus Talhões</h2>
                     <button onclick="navigate('novo-talhao')"
                         class="bg-brandLight text-brandDark px-3 py-1.5 rounded-lg text-sm font-semibold hover:bg-brand hover:text-white transition-colors">
                         <i class="fas fa-plus mr-1"></i> Novo
                     </button>
-                </div>
+                </header>
 
-                <div class="p-6 md:p-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6"
+                <section class="p-6 md:p-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6"
                     id="lista-talhoes-container">
-                    <div
-                        class="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 hover:shadow-md transition-shadow cursor-pointer">
-                        <div class="flex justify-between items-start mb-3">
-                            <div>
+                    <article id="card-talhao-norte"
+                        class="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 hover:shadow-md transition-shadow cursor-pointer"
+                        onclick="abrirDetalhesTalhao('Talhão Norte', 'Soja', '12.5', 'Argiloso', 'Ativo', 'norte')">
+                        <header class="flex justify-between items-start mb-3">
+                            <hgroup>
                                 <h3 class="font-bold text-lg text-gray-800">Talhão Norte</h3>
                                 <p class="text-xs text-gray-500 mt-1"><i
                                         class="fas fa-map-marker-alt text-brand mr-1"></i> Setor Principal</p>
-                            </div>
+                            </hgroup>
                             <span
                                 class="bg-green-100 text-green-700 px-2 py-1 rounded-md text-xs font-bold uppercase">Ativo</span>
-                        </div>
-                        <div class="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-gray-50">
+                        </header>
+                        <section class="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-gray-50">
                             <div>
                                 <p class="text-[10px] text-gray-400 uppercase font-semibold">Cultura</p>
                                 <p class="text-sm font-medium text-gray-700"><i
@@ -600,45 +671,157 @@
                                 <p class="text-[10px] text-gray-400 uppercase font-semibold">Área / Solo</p>
                                 <p class="text-sm font-medium text-gray-700">12.5 ha • Argiloso</p>
                             </div>
-                        </div>
-                    </div>
-                </div>
+                        </section>
+                    </article>
+
+                    <article id="card-talhao-vale"
+                        class="bg-white rounded-2xl p-5 shadow-sm border border-gray-100 hover:shadow-md transition-shadow cursor-pointer"
+                        onclick="abrirDetalhesTalhao('Talhão Vale', 'Milho', '24.0', 'Arenoso', 'Ativo', 'vale')">
+                        <header class="flex justify-between items-start mb-3">
+                            <hgroup>
+                                <h3 class="font-bold text-lg text-gray-800">Talhão Vale</h3>
+                                <p class="text-xs text-gray-500 mt-1"><i
+                                        class="fas fa-map-marker-alt text-brand mr-1"></i> Próximo ao rio</p>
+                            </hgroup>
+                            <span
+                                class="bg-green-100 text-green-700 px-2 py-1 rounded-md text-xs font-bold uppercase">Ativo</span>
+                        </header>
+                        <section class="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-gray-50">
+                            <div>
+                                <p class="text-[10px] text-gray-400 uppercase font-semibold">Cultura</p>
+                                <p class="text-sm font-medium text-gray-700"><i
+                                        class="fas fa-leaf text-yellow-500 mr-1"></i> Milho</p>
+                            </div>
+                            <div>
+                                <p class="text-[10px] text-gray-400 uppercase font-semibold">Área / Solo</p>
+                                <p class="text-sm font-medium text-gray-700">24.0 ha • Arenoso</p>
+                            </div>
+                        </section>
+                    </article>
+                </section>
             </main>
 
             <!-- ========================================== -->
-            <!-- ECRÃ 3: NOVO TALHÃO + MAPA (CAT 1A e 4)    -->
+            <!-- ECRÃ 5: DETALHES DO TALHÃO                 -->
+            <!-- ========================================== -->
+            <main id="screen-detalhes-talhao" class="screen bg-gray-50 min-h-screen">
+                <header
+                    class="p-6 pb-4 bg-white shadow-sm border-b border-gray-100 flex items-center justify-between sticky top-0 md:px-10 z-20">
+                    <div class="flex items-center gap-4">
+                        <button onclick="navigate('talhoes')" class="text-gray-500 hover:text-brand text-lg"><i
+                                class="fas fa-arrow-left"></i></button>
+                        <hgroup>
+                            <h2 id="detalhe-nome" class="text-xl font-bold text-gray-800">Nome do Talhão</h2>
+                            <p class="text-xs text-gray-500">Detalhes e Gestão Específica</p>
+                        </hgroup>
+                    </div>
+                    <span id="detalhe-status"
+                        class="bg-green-100 text-green-700 px-2 py-1 rounded-md text-xs font-bold uppercase">Ativo</span>
+                </header>
+
+                <section class="p-6 md:p-10 max-w-5xl mx-auto space-y-6">
+                    <!-- Info Cards -->
+                    <section class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+                        <article class="bg-white p-4 md:p-5 rounded-2xl shadow-sm border border-gray-100">
+                            <h3 class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Cultura Atual</h3>
+                            <p id="detalhe-cultura" class="text-lg md:text-xl font-bold text-gray-800 mt-1">Soja</p>
+                        </article>
+                        <article class="bg-white p-4 md:p-5 rounded-2xl shadow-sm border border-gray-100">
+                            <h3 class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Área</h3>
+                            <p id="detalhe-area" class="text-lg md:text-xl font-bold text-gray-800 mt-1">12.5 ha</p>
+                        </article>
+                        <article class="bg-white p-4 md:p-5 rounded-2xl shadow-sm border border-gray-100">
+                            <h3 class="text-[10px] font-bold text-gray-400 uppercase tracking-wider">Tipo de Solo</h3>
+                            <p id="detalhe-solo" class="text-lg md:text-xl font-bold text-gray-800 mt-1">Argiloso</p>
+                        </article>
+                    </section>
+
+                    <!-- Botões de Ação de Contexto -->
+                    <section class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6">
+                        <button id="btn-context-operacoes"
+                            class="bg-blue-50 hover:bg-blue-600 hover:text-white text-blue-700 border border-blue-100 p-4 rounded-xl flex items-center justify-center gap-3 transition-colors font-bold shadow-sm group">
+                            <i class="fas fa-tractor text-xl group-hover:text-white"></i> Operações do Talhão
+                        </button>
+                        <button id="btn-context-sensores"
+                            class="bg-orange-50 hover:bg-orange-500 hover:text-white text-orange-700 border border-orange-100 p-4 rounded-xl flex items-center justify-center gap-3 transition-colors font-bold shadow-sm group">
+                            <i class="fas fa-satellite-dish text-xl group-hover:text-white"></i> Clima e Sensores
+                        </button>
+                        <button id="btn-context-equipe"
+                            class="bg-purple-50 hover:bg-purple-600 hover:text-white text-purple-700 border border-purple-100 p-4 rounded-xl flex items-center justify-center gap-3 transition-colors font-bold shadow-sm group">
+                            <i class="fas fa-users text-xl group-hover:text-white"></i> Equipa do Talhão
+                        </button>
+                    </section>
+
+                    <!-- Histórico de Produção -->
+                    <article class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+                        <header class="p-4 md:p-5 border-b border-gray-50 bg-gray-50/50">
+                            <h3 class="font-bold text-gray-800">Histórico de Produção & Manejo</h3>
+                        </header>
+                        <section>
+                            <ul class="divide-y divide-gray-50">
+                                <li
+                                    class="p-4 md:p-5 flex flex-col md:flex-row md:items-center justify-between gap-2 hover:bg-gray-50/50 transition">
+                                    <div>
+                                        <p class="font-bold text-sm text-gray-800">Safra 2024/2025 - Milho</p>
+                                        <p class="text-xs text-gray-500 mt-1">Produtividade: 90 sc/ha • Manejo
+                                            Convencional • Insumos de Base</p>
+                                    </div>
+                                    <span
+                                        class="self-start md:self-auto text-[10px] bg-gray-100 text-gray-600 font-bold px-2 py-1 rounded uppercase flex items-center gap-1"><i
+                                            class="fas fa-check-circle text-green-500"></i> Finalizado</span>
+                                </li>
+                                <li
+                                    class="p-4 md:p-5 flex flex-col md:flex-row md:items-center justify-between gap-2 hover:bg-gray-50/50 transition">
+                                    <div>
+                                        <p class="font-bold text-sm text-gray-800">Safra 2023/2024 - Soja</p>
+                                        <p class="text-xs text-gray-500 mt-1">Produtividade: 62 sc/ha • Rotação de
+                                            Culturas • Correção de Solo (Calcário)</p>
+                                    </div>
+                                    <span
+                                        class="self-start md:self-auto text-[10px] bg-gray-100 text-gray-600 font-bold px-2 py-1 rounded uppercase flex items-center gap-1"><i
+                                            class="fas fa-check-circle text-green-500"></i> Finalizado</span>
+                                </li>
+                            </ul>
+                        </section>
+                    </article>
+                </section>
+            </main>
+
+            <!-- ========================================== -->
+            <!-- ECRÃ 6: NOVO TALHÃO + MAPA                 -->
             <!-- ========================================== -->
             <main id="screen-novo-talhao" class="screen bg-white min-h-screen">
-                <div
+                <header
                     class="p-6 pb-4 flex items-center gap-4 sticky top-0 md:px-10 z-20 bg-white shadow-sm border-b border-gray-100">
-                    <button onclick="navigate('talhoes')" class="text-gray-500 hover:text-brand text-lg">
-                        <i class="fas fa-arrow-left"></i>
-                    </button>
-                    <h2 class="text-xl font-bold text-gray-800">Novo Talhão</h2>
-                </div>
+                    <button onclick="navigate('talhoes')" class="text-gray-500 hover:text-brand text-lg"><i
+                            class="fas fa-arrow-left"></i></button>
+                    <hgroup>
+                        <h2 class="text-xl font-bold text-gray-800">Novo Talhão</h2>
+                        <p class="text-xs text-gray-500">Registe uma nova área agrícola</p>
+                    </hgroup>
+                </header>
 
                 <form id="form-talhao" class="p-6 md:p-10 space-y-6 max-w-3xl mx-auto" onsubmit="salvarTalhao(event)">
                     <div>
                         <label class="block text-sm font-semibold text-gray-700 mb-2">Nome do Talhão *</label>
                         <input type="text" id="t-nome" required placeholder="Ex: Talhão Sul"
-                            class="w-full border border-gray-300 rounded-xl p-3 focus:ring-2 focus:ring-brand focus:border-brand outline-none transition-all">
+                            class="w-full border border-gray-300 rounded-xl p-3 focus:ring-2 focus:ring-brand focus:border-brand outline-none transition-all dark:bg-slate-800 dark:border-slate-700 dark:text-white">
                     </div>
-
                     <div class="grid grid-cols-2 gap-4">
                         <div>
                             <label class="block text-sm font-semibold text-gray-700 mb-2">Área *</label>
                             <div
-                                class="flex border border-gray-300 rounded-xl overflow-hidden focus-within:ring-2 focus-within:ring-brand transition-all">
+                                class="flex border border-gray-300 rounded-xl overflow-hidden focus-within:ring-2 focus-within:ring-brand transition-all dark:border-slate-700">
                                 <input type="number" id="t-area" required step="0.01" placeholder="0.00"
-                                    class="w-full p-3 outline-none border-none">
+                                    class="w-full p-3 outline-none border-none dark:bg-slate-800 dark:text-white">
                                 <span
-                                    class="bg-gray-50 px-4 py-3 text-gray-500 font-medium border-l border-gray-300">ha</span>
+                                    class="bg-gray-50 px-4 py-3 text-gray-500 font-medium border-l border-gray-300 dark:bg-slate-900 dark:border-slate-700">ha</span>
                             </div>
                         </div>
                         <div>
                             <label class="block text-sm font-semibold text-gray-700 mb-2">Tipo de Solo</label>
                             <select id="t-solo"
-                                class="w-full border border-gray-300 rounded-xl p-3 focus:ring-2 focus:ring-brand focus:border-brand outline-none bg-white transition-all">
+                                class="w-full border border-gray-300 rounded-xl p-3 focus:ring-2 focus:ring-brand focus:border-brand outline-none bg-white transition-all dark:bg-slate-800 dark:border-slate-700 dark:text-white">
                                 <option value="">Selecione...</option>
                                 <option value="Argiloso">Argiloso</option>
                                 <option value="Arenoso">Arenoso</option>
@@ -646,16 +829,14 @@
                             </select>
                         </div>
                     </div>
-
                     <div>
                         <label class="block text-sm font-semibold text-gray-700 mb-2">Cultura Plantada</label>
                         <div class="relative">
                             <i class="fas fa-seedling absolute left-3 top-3.5 text-gray-400"></i>
                             <input type="text" id="t-cultura" placeholder="Ex: Soja, Milho, Trigo"
-                                class="w-full pl-10 border border-gray-300 rounded-xl p-3 focus:ring-2 focus:ring-brand focus:border-brand outline-none transition-all">
+                                class="w-full pl-10 border border-gray-300 rounded-xl p-3 focus:ring-2 focus:ring-brand focus:border-brand outline-none transition-all dark:bg-slate-800 dark:border-slate-700 dark:text-white">
                         </div>
                     </div>
-
                     <div class="pt-2">
                         <label class="block text-sm font-semibold text-gray-700 mb-2">Localização Geográfica</label>
                         <p class="text-xs text-gray-500 mb-3">Clique no mapa para marcar a localização exata do seu
@@ -670,289 +851,697 @@
                                     placeholder="Longitude"></div>
                         </div>
                     </div>
-
                     <div class="pt-6 pb-8">
                         <button type="submit"
-                            class="w-full bg-brand text-white font-bold py-4 rounded-xl shadow-lg hover:bg-brandDark hover:shadow-xl transition-all flex items-center justify-center gap-2">
-                            <i class="fas fa-save"></i> Guardar Talhão
-                        </button>
+                            class="w-full bg-brand text-white font-bold py-4 rounded-xl shadow-lg hover:bg-brandDark hover:shadow-xl transition-all flex items-center justify-center gap-2"><i
+                                class="fas fa-save"></i> Guardar Talhão</button>
                     </div>
                 </form>
             </main>
 
             <!-- ========================================== -->
-            <!-- ECRÃ 4: OPERAÇÕES (CAT 3, 9, 10)           -->
+            <!-- ECRÃ 7: OPERAÇÕES                          -->
             <!-- ========================================== -->
             <main id="screen-operacoes" class="screen bg-gray-50 min-h-screen">
-                <div
-                    class="p-6 pb-4 bg-white shadow-sm border-b border-gray-100 flex items-center justify-between sticky top-0 md:px-10 z-20">
-                    <div>
+                <header
+                    class="p-6 pb-4 bg-white shadow-sm border-b border-gray-100 flex flex-col md:flex-row md:items-center justify-between sticky top-0 md:px-10 z-20 gap-4">
+                    <hgroup>
                         <h2 class="text-xl font-bold text-gray-800">Operações</h2>
                         <p class="text-xs text-gray-500">Histórico e gestão de tarefas</p>
+                    </hgroup>
+
+                    <div class="flex items-center gap-3 w-full md:w-auto">
+                        <label class="text-xs font-bold text-gray-500 uppercase shrink-0">Filtrar por:</label>
+                        <select id="operacoes-talhao-select" onchange="mudarTalhaoContexto('operacoes', this.value)"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-brand focus:border-brand block w-full md:w-auto p-2 outline-none dark:bg-slate-800 dark:border-slate-700 dark:text-white font-medium">
+                            <option value="todos">Todos os Talhões</option>
+                            <option value="norte">Talhão Norte</option>
+                            <option value="vale">Talhão Vale</option>
+                        </select>
+                        <button onclick="abrirNovaOperacao()"
+                            class="bg-brandLight text-brandDark px-3 py-2 rounded-lg text-sm font-semibold hover:bg-brand hover:text-white transition-colors shrink-0"><i
+                                class="fas fa-plus"></i> Nova</button>
                     </div>
-                    <button
-                        class="bg-brandLight text-brandDark px-3 py-1.5 rounded-lg text-sm font-semibold hover:bg-brand hover:text-white transition-colors">
-                        <i class="fas fa-plus mr-1"></i> Nova
-                    </button>
-                </div>
+                </header>
 
-                <div class="p-6 md:p-10 max-w-4xl mx-auto">
-                    <!-- Timeline de Operações (Cat 9: Rastreamento/Histórico) -->
-                    <div class="relative">
-
-                        <!-- Item 1: Em Andamento -->
-                        <div class="timeline-item relative pl-12 mb-8">
-                            <div
-                                class="absolute left-0 top-1 w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center border-4 border-gray-50 z-10 shadow-sm">
-                                <i class="fas fa-flask"></i>
+                <section id="conteudo-operacoes" class="p-6 md:p-10 max-w-4xl mx-auto transition-opacity duration-300">
+                    <!-- SESSÃO: TALHÃO NORTE -->
+                    <div data-talhao="norte" class="mb-12">
+                        <h3
+                            class="text-lg font-bold text-gray-800 mb-6 flex items-center gap-2 border-b pb-2 dark:border-slate-700 dark:text-white">
+                            <i class="fas fa-map-marker-alt text-brand"></i> Talhão Norte
+                        </h3>
+                        <div class="relative" id="timeline-norte">
+                            <div class="timeline-item relative pl-12 mb-8">
+                                <div
+                                    class="absolute left-0 top-1 w-10 h-10 rounded-full bg-blue-100 text-blue-600 flex items-center justify-center border-4 border-gray-50 z-10 shadow-sm dark:border-slate-900">
+                                    <i class="fas fa-flask"></i>
+                                </div>
+                                <article class="bg-white p-4 rounded-xl shadow-sm border border-blue-100">
+                                    <header class="flex justify-between items-start mb-2">
+                                        <h3 class="font-bold text-gray-800">Pulverização</h3>
+                                        <span
+                                            class="bg-blue-100 text-blue-700 px-2 py-1 rounded text-[10px] font-bold uppercase">Em
+                                            andamento</span>
+                                    </header>
+                                    <p class="text-xs text-gray-500 mb-3"><i class="far fa-clock mr-1"></i> Hoje, 08:30
+                                    </p>
+                                    <div class="bg-gray-50 p-3 rounded-lg text-sm mb-3">
+                                        <p class="text-gray-700"><span
+                                                class="font-semibold text-gray-500">Insumo:</span> Fungicida XPTO
+                                            (2L/ha)</p>
+                                    </div>
+                                    <footer class="flex items-center gap-2 mt-2">
+                                        <div
+                                            class="w-6 h-6 rounded-full bg-gray-300 flex items-center justify-center text-xs font-bold text-white">
+                                            JP</div>
+                                        <p class="text-xs text-gray-600">João Pedro (Operador)</p>
+                                    </footer>
+                                </article>
                             </div>
-                            <div class="bg-white p-4 rounded-xl shadow-sm border border-blue-100">
-                                <div class="flex justify-between items-start mb-2">
-                                    <h3 class="font-bold text-gray-800">Pulverização</h3>
-                                    <span
-                                        class="bg-blue-100 text-blue-700 px-2 py-1 rounded text-[10px] font-bold uppercase">Em
-                                        andamento</span>
+                            <div class="timeline-item relative pl-12 mb-4">
+                                <div
+                                    class="absolute left-0 top-1 w-10 h-10 rounded-full bg-green-100 text-green-600 flex items-center justify-center border-4 border-gray-50 z-10 shadow-sm dark:border-slate-900">
+                                    <i class="fas fa-check"></i>
                                 </div>
-                                <p class="text-xs text-gray-500 mb-3"><i class="far fa-clock mr-1"></i> Hoje, 08:30 •
-                                    Talhão Norte</p>
-
-                                <div class="bg-gray-50 p-3 rounded-lg text-sm mb-3">
-                                    <p class="text-gray-700"><span class="font-semibold text-gray-500">Insumo:</span>
-                                        Fungicida XPTO (2L/ha)</p>
-                                </div>
-
-                                <div class="flex items-center gap-2 mt-2">
-                                    <div
-                                        class="w-6 h-6 rounded-full bg-gray-300 flex items-center justify-center text-xs font-bold text-white">
-                                        JP</div>
-                                    <p class="text-xs text-gray-600">João Pedro (Operador)</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Item 2: Atrasada -->
-                        <div class="timeline-item relative pl-12 mb-8">
-                            <div
-                                class="absolute left-0 top-1 w-10 h-10 rounded-full bg-red-100 text-red-600 flex items-center justify-center border-4 border-gray-50 z-10 shadow-sm">
-                                <i class="fas fa-seedling"></i>
-                            </div>
-                            <div class="bg-white p-4 rounded-xl shadow-sm border border-red-100">
-                                <div class="flex justify-between items-start mb-2">
-                                    <h3 class="font-bold text-gray-800">Plantio (Soja)</h3>
-                                    <span
-                                        class="bg-red-100 text-red-700 px-2 py-1 rounded text-[10px] font-bold uppercase">Atrasada</span>
-                                </div>
-                                <p class="text-xs text-gray-500 mb-3"><i class="far fa-clock mr-1"></i> Ontem, 06:00 •
-                                    Talhão Sul</p>
-
-                                <div class="flex items-center gap-2 mt-2">
-                                    <div
-                                        class="w-6 h-6 rounded-full bg-gray-300 flex items-center justify-center text-xs font-bold text-white">
-                                        MA</div>
-                                    <p class="text-xs text-gray-600">Marcos (Tratorista)</p>
-                                </div>
+                                <article class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 opacity-75">
+                                    <header class="flex justify-between items-start mb-2">
+                                        <h3 class="font-bold text-gray-800">Adubação de Base</h3>
+                                        <span
+                                            class="bg-gray-100 text-gray-600 px-2 py-1 rounded text-[10px] font-bold uppercase">Finalizada</span>
+                                    </header>
+                                    <p class="text-xs text-gray-500 mb-3"><i class="far fa-clock mr-1"></i> 12/03/2026,
+                                        14:00</p>
+                                    <div class="bg-gray-50 p-3 rounded-lg text-sm mb-3">
+                                        <p class="text-gray-700"><span
+                                                class="font-semibold text-gray-500">Insumo:</span> NPK 10-20-20
+                                            (200kg/ha)</p>
+                                    </div>
+                                </article>
                             </div>
                         </div>
-
-                        <!-- Item 3: Finalizada -->
-                        <div class="timeline-item relative pl-12 mb-4">
-                            <div
-                                class="absolute left-0 top-1 w-10 h-10 rounded-full bg-green-100 text-green-600 flex items-center justify-center border-4 border-gray-50 z-10 shadow-sm">
-                                <i class="fas fa-check"></i>
-                            </div>
-                            <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 opacity-75">
-                                <div class="flex justify-between items-start mb-2">
-                                    <h3 class="font-bold text-gray-800">Adubação de Base</h3>
-                                    <span
-                                        class="bg-gray-100 text-gray-600 px-2 py-1 rounded text-[10px] font-bold uppercase">Finalizada</span>
-                                </div>
-                                <p class="text-xs text-gray-500 mb-3"><i class="far fa-clock mr-1"></i> 12/03/2026,
-                                    14:00 • Talhão Norte</p>
-
-                                <div class="bg-gray-50 p-3 rounded-lg text-sm mb-3">
-                                    <p class="text-gray-700"><span class="font-semibold text-gray-500">Insumo:</span>
-                                        NPK 10-20-20 (200kg/ha)</p>
-                                </div>
-                            </div>
-                        </div>
-
                     </div>
-                </div>
+
+                    <!-- SESSÃO: TALHÃO VALE -->
+                    <div data-talhao="vale" class="mb-12">
+                        <h3
+                            class="text-lg font-bold text-gray-800 mb-6 flex items-center gap-2 border-b pb-2 dark:border-slate-700 dark:text-white">
+                            <i class="fas fa-map-marker-alt text-brand"></i> Talhão Vale
+                        </h3>
+                        <div class="relative" id="timeline-vale">
+                            <div class="timeline-item relative pl-12 mb-8">
+                                <div
+                                    class="absolute left-0 top-1 w-10 h-10 rounded-full bg-red-100 text-red-600 flex items-center justify-center border-4 border-gray-50 z-10 shadow-sm dark:border-slate-900">
+                                    <i class="fas fa-seedling"></i>
+                                </div>
+                                <article class="bg-white p-4 rounded-xl shadow-sm border border-red-100">
+                                    <header class="flex justify-between items-start mb-2">
+                                        <h3 class="font-bold text-gray-800">Plantio (Milho)</h3>
+                                        <span
+                                            class="bg-red-100 text-red-700 px-2 py-1 rounded text-[10px] font-bold uppercase">Atrasada</span>
+                                    </header>
+                                    <p class="text-xs text-gray-500 mb-3"><i class="far fa-clock mr-1"></i> Ontem, 06:00
+                                    </p>
+                                    <footer class="flex items-center gap-2 mt-2">
+                                        <div
+                                            class="w-6 h-6 rounded-full bg-gray-300 flex items-center justify-center text-xs font-bold text-white">
+                                            MA</div>
+                                        <p class="text-xs text-gray-600">Marcos (Tratorista)</p>
+                                    </footer>
+                                </article>
+                            </div>
+                        </div>
+                    </div>
+                </section>
             </main>
 
             <!-- ========================================== -->
-            <!-- ECRÃ 5: CLIMA & SENSORES (CAT 2 e 7)       -->
+            <!-- ECRÃ 8: NOVA OPERAÇÃO                      -->
+            <!-- ========================================== -->
+            <main id="screen-nova-operacao" class="screen bg-white min-h-screen">
+                <header
+                    class="p-6 pb-4 flex items-center gap-4 sticky top-0 md:px-10 z-20 bg-white shadow-sm border-b border-gray-100">
+                    <button onclick="navigate('operacoes')" class="text-gray-500 hover:text-brand text-lg"><i
+                            class="fas fa-arrow-left"></i></button>
+                    <hgroup>
+                        <h2 class="text-xl font-bold text-gray-800">Registar Operação</h2>
+                        <p class="text-xs text-gray-500">Adicione uma atividade ao histórico</p>
+                    </hgroup>
+                </header>
+
+                <form id="form-operacao" class="p-6 md:p-10 space-y-6 max-w-3xl mx-auto"
+                    onsubmit="salvarOperacao(event)">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Talhão de Destino *</label>
+                            <select id="op-talhao" required
+                                class="w-full border border-gray-300 rounded-xl p-3 focus:ring-2 focus:ring-brand focus:border-brand outline-none bg-white transition-all dark:bg-slate-800 dark:border-slate-700 dark:text-white">
+                                <option value="norte">Talhão Norte</option>
+                                <option value="vale">Talhão Vale</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Tipo de Operação *</label>
+                            <select id="op-tipo" required
+                                class="w-full border border-gray-300 rounded-xl p-3 focus:ring-2 focus:ring-brand focus:border-brand outline-none bg-white transition-all dark:bg-slate-800 dark:border-slate-700 dark:text-white">
+                                <option value="">Selecione...</option>
+                                <option value="Plantio">Plantio</option>
+                                <option value="Adubação">Adubação</option>
+                                <option value="Pulverização">Pulverização</option>
+                                <option value="Irrigação">Irrigação</option>
+                                <option value="Colheita">Colheita</option>
+                                <option value="Outros">Outros</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Data e Horário *</label>
+                            <input type="datetime-local" id="op-data" required
+                                class="w-full border border-gray-300 rounded-xl p-3 focus:ring-2 focus:ring-brand focus:border-brand outline-none transition-all dark:bg-slate-800 dark:border-slate-700 dark:text-white">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Status da Atividade *</label>
+                            <select id="op-status" required
+                                class="w-full border border-gray-300 rounded-xl p-3 focus:ring-2 focus:ring-brand focus:border-brand outline-none bg-white transition-all dark:bg-slate-800 dark:border-slate-700 dark:text-white">
+                                <option value="Registrada">Registrada (Agendada)</option>
+                                <option value="Em andamento">Em andamento</option>
+                                <option value="Finalizada">Finalizada</option>
+                                <option value="Atrasada">Atrasada</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Insumos Utilizados</label>
+                        <div class="relative">
+                            <i class="fas fa-box absolute left-3 top-3.5 text-gray-400"></i>
+                            <input type="text" id="op-insumos"
+                                placeholder="Ex: Sementes de Soja (50kg/ha), Fungicida..."
+                                class="w-full pl-10 border border-gray-300 rounded-xl p-3 focus:ring-2 focus:ring-brand focus:border-brand outline-none transition-all dark:bg-slate-800 dark:border-slate-700 dark:text-white">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Colaborador / Operador</label>
+                        <div class="relative">
+                            <i class="fas fa-user absolute left-3 top-3.5 text-gray-400"></i>
+                            <input type="text" id="op-colaborador" placeholder="Ex: João Pedro"
+                                class="w-full pl-10 border border-gray-300 rounded-xl p-3 focus:ring-2 focus:ring-brand focus:border-brand outline-none transition-all dark:bg-slate-800 dark:border-slate-700 dark:text-white">
+                        </div>
+                    </div>
+
+                    <div class="pt-6 pb-8">
+                        <button type="submit"
+                            class="w-full bg-brand text-white font-bold py-4 rounded-xl shadow-lg hover:bg-brandDark hover:shadow-xl transition-all flex items-center justify-center gap-2"><i
+                                class="fas fa-check"></i> Salvar Operação</button>
+                    </div>
+                </form>
+            </main>
+
+            <!-- ========================================== -->
+            <!-- ECRÃ 9: CLIMA & SENSORES                   -->
             <!-- ========================================== -->
             <main id="screen-sensores" class="screen bg-gray-50 min-h-screen">
-                <div
-                    class="p-6 pb-4 bg-white shadow-sm border-b border-gray-100 flex items-center justify-between sticky top-0 md:px-10 z-20">
-                    <div>
-                        <h2 class="text-xl font-bold text-gray-800">Sensores IOT</h2>
+                <header
+                    class="p-6 pb-4 bg-white shadow-sm border-b border-gray-100 flex flex-col md:flex-row md:items-center justify-between sticky top-0 md:px-10 z-20 gap-4">
+                    <hgroup>
+                        <h2 class="text-xl font-bold text-gray-800">Monitorização IoT</h2>
                         <p class="text-xs text-brand font-medium"><i class="fas fa-circle text-[8px] mr-1 blink"></i>
-                            Dados em tempo real</p>
+                            Sondas de Solo e Clima Real-time</p>
+                    </hgroup>
+                    <div class="flex items-center gap-3 w-full md:w-auto">
+                        <label class="text-xs font-bold text-gray-500 uppercase shrink-0">Talhão Atual:</label>
+                        <select id="sensor-talhao-select" onchange="mudarTalhaoContexto('sensores', this.value)"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-brand focus:border-brand block w-full md:w-auto p-2 outline-none dark:bg-slate-800 dark:border-slate-700 dark:text-white font-medium">
+                            <option value="todos">Todos os Talhões</option>
+                            <option value="norte">Talhão Norte</option>
+                            <option value="vale">Talhão Vale</option>
+                        </select>
+                        <button
+                            class="bg-brandLight text-brandDark px-3 py-2 rounded-lg text-sm font-semibold hover:bg-brand hover:text-white transition-colors shrink-0"
+                            onclick="abrirNovoSensor()"><i class="fas fa-plus"></i> Novo</button>
                     </div>
-                </div>
+                </header>
 
-                <div class="p-6 md:p-10 max-w-5xl mx-auto">
-                    <!-- Visão Geral Atual -->
-                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-6">
-                        <div class="bg-white p-4 rounded-2xl shadow-sm border border-gray-100">
-                            <div class="flex items-center justify-between mb-2">
-                                <i class="fas fa-temperature-high text-orange-500 text-xl"></i>
-                                <span class="text-xs font-bold text-gray-400">AGORA</span>
-                            </div>
-                            <h3 class="text-3xl font-bold text-gray-800">28<span class="text-lg text-gray-500">°C</span>
-                            </h3>
-                            <p class="text-xs text-gray-500 mt-1">Temperatura Média</p>
-                        </div>
+                <section id="conteudo-sensores" class="p-6 md:p-10 max-w-5xl mx-auto transition-opacity duration-300">
 
-                        <div class="bg-white p-4 rounded-2xl shadow-sm border border-blue-100 relative overflow-hidden">
-                            <div class="absolute -right-4 -bottom-4 opacity-10"><i
-                                    class="fas fa-tint text-6xl text-blue-500"></i></div>
-                            <div class="flex items-center justify-between mb-2">
-                                <i class="fas fa-tint text-blue-500 text-xl"></i>
-                                <span class="text-xs font-bold text-blue-400">AGORA</span>
-                            </div>
-                            <h3 class="text-3xl font-bold text-gray-800">65<span class="text-lg text-gray-500">%</span>
-                            </h3>
-                            <p class="text-xs text-gray-500 mt-1">Humidade do Ar</p>
+                    <!-- SESSÃO: TALHÃO NORTE -->
+                    <section data-talhao="norte" class="mb-12">
+                        <header
+                            class="mb-6 flex items-center justify-between border-b border-gray-200 pb-2 dark:border-slate-700">
+                            <h3 class="text-lg font-bold text-gray-800 flex items-center gap-2 dark:text-white"><i
+                                    class="fas fa-map-marker-alt text-brand"></i> Talhão Norte <span
+                                    class="text-sm font-normal text-gray-500">(Soja)</span></h3>
+                            <span class="text-xs bg-red-100 text-red-700 font-bold px-2 py-1 rounded uppercase"><i
+                                    class="fas fa-exclamation-triangle"></i> Atenção Requerida</span>
+                        </header>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 mb-6" id="sensores-grid-norte">
+                            <article
+                                class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-between relative overflow-hidden">
+                                <div class="absolute top-0 right-0 w-2 h-full bg-orange-400"></div>
+                                <header class="flex items-center justify-between mb-4">
+                                    <hgroup class="flex items-center gap-2"><i
+                                            class="fas fa-temperature-high text-orange-500 text-xl"></i>
+                                        <h3 class="text-xs font-bold text-gray-500 uppercase">Temp. Solo</h3>
+                                    </hgroup>
+                                    <span
+                                        class="text-[10px] font-bold text-orange-600 px-2 py-1 bg-orange-50 rounded-full uppercase tracking-wider mr-3">Alta</span>
+                                </header>
+                                <p class="text-4xl font-bold text-gray-800">31<span
+                                        class="text-lg text-gray-500">°C</span></p>
+                                <footer class="mt-3">
+                                    <p class="text-[10px] text-gray-400 font-mono mb-1">MAC: A4:B9:01</p>
+                                    <p class="text-xs text-orange-600 font-medium">Acima do ideal. Acelera a evaporação.
+                                    </p>
+                                </footer>
+                            </article>
+                            <article
+                                class="bg-white p-5 rounded-2xl shadow-sm border border-red-100 flex flex-col justify-between relative overflow-hidden">
+                                <div class="absolute top-0 right-0 w-2 h-full bg-red-500"></div>
+                                <header class="flex items-center justify-between mb-4">
+                                    <hgroup class="flex items-center gap-2"><i
+                                            class="fas fa-water text-red-500 text-xl"></i>
+                                        <h3 class="text-xs font-bold text-gray-500 uppercase">Umidade Solo</h3>
+                                    </hgroup>
+                                    <span
+                                        class="text-[10px] font-bold text-red-600 px-2 py-1 bg-red-50 rounded-full uppercase tracking-wider mr-3">Crítico</span>
+                                </header>
+                                <p class="text-4xl font-bold text-gray-800">22<span
+                                        class="text-lg text-gray-500">%</span></p>
+                                <footer class="mt-3"><meter value="22" min="0" max="100" low="30" high="80" optimum="60"
+                                        class="w-full h-2 rounded-full overflow-hidden block [&::-webkit-meter-optimum-value]:bg-red-500"
+                                        title="Nível de Umidade"></meter>
+                                    <p class="text-[10px] text-gray-400 font-mono mt-2 mb-1">MAC: A4:B9:02</p>
+                                    <p class="text-xs text-red-600 font-bold">Estresse hídrico iminente.</p>
+                                </footer>
+                            </article>
+                            <article
+                                class="bg-white p-5 rounded-2xl shadow-sm border border-red-100 flex flex-col justify-between relative overflow-hidden">
+                                <div class="absolute top-0 right-0 w-2 h-full bg-red-500"></div>
+                                <header class="flex items-center justify-between mb-4">
+                                    <hgroup class="flex items-center gap-2"><i
+                                            class="fas fa-bolt text-red-500 text-xl"></i>
+                                        <h3 class="text-xs font-bold text-gray-500 uppercase">Condutividade (CE)</h3>
+                                    </hgroup>
+                                    <span
+                                        class="text-[10px] font-bold text-red-600 px-2 py-1 bg-red-50 rounded-full uppercase tracking-wider mr-3">Tóxico</span>
+                                </header>
+                                <p class="text-4xl font-bold text-gray-800">1450 <span
+                                        class="text-sm font-normal text-gray-500">mS/cm</span></p>
+                                <footer class="mt-3"><meter value="1450" min="0" max="1500" low="400" high="1000"
+                                        optimum="600" class="w-full h-2 rounded-full overflow-hidden block"
+                                        title="Nível de Salinidade"></meter>
+                                    <p class="text-[10px] text-gray-400 font-mono mt-2 mb-1">MAC: A4:B9:03</p>
+                                    <p class="text-xs text-red-600 font-bold">Excesso de sais acomulados.</p>
+                                </footer>
+                            </article>
                         </div>
-                        <!-- Espaços vazios no desktop para equilibrar -->
-                        <div class="hidden md:block"></div>
-                        <div class="hidden md:block"></div>
-                    </div>
+                        <!-- Gráfico Norte -->
+                        <article class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 mb-6">
+                            <header class="flex justify-between items-center mb-4">
+                                <h3 class="font-semibold text-gray-800">Variação Climática e de Solo (Últimas 24h)</h3>
+                                <i class="fas fa-chart-line text-gray-400"></i>
+                            </header>
+                            <figure class="h-48 w-full relative m-0"><canvas id="sensoresChartNorte"></canvas></figure>
+                        </article>
+                        <aside
+                            class="bg-brandLight border-l-4 border-brand p-5 rounded-r-xl shadow-sm flex items-start gap-4">
+                            <i class="fas fa-brain text-brandDark text-2xl mt-1"></i>
+                            <article>
+                                <h4 class="font-bold text-brandDark text-sm">Ação Sugerida (Inteligência AgroSynk)</h4>
+                                <p class="text-sm text-brandDark mt-1">O cruzamento de dados mostra solo <strong>seco
+                                        (22%)</strong> e <strong>alta salinidade (1450 mS/cm)</strong>. <br><br>👉
+                                    <strong>Recomendação:</strong> Aumente a irrigação para lixiviar os nutrientes em
+                                    excesso.
+                                </p>
+                                <button onclick="navigate('nova-operacao')"
+                                    class="mt-3 bg-brand text-white px-4 py-2 rounded-lg text-xs font-bold hover:bg-brandDark transition shadow-sm"><i
+                                        class="fas fa-tint mr-1"></i> Agendar Irrigação</button>
+                            </article>
+                        </aside>
+                    </section>
 
-                    <!-- Gráfico de Sensores Histórico -->
-                    <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 mb-6">
-                        <div class="flex justify-between items-center mb-4">
-                            <h3 class="font-semibold text-gray-800">Variação (Últimas 24h)</h3>
-                            <i class="fas fa-chart-line text-gray-400"></i>
+                    <!-- SESSÃO: TALHÃO VALE -->
+                    <section data-talhao="vale" class="mb-12">
+                        <header
+                            class="mb-6 flex items-center justify-between border-b border-gray-200 pb-2 dark:border-slate-700">
+                            <h3 class="text-lg font-bold text-gray-800 flex items-center gap-2 dark:text-white"><i
+                                    class="fas fa-map-marker-alt text-brand"></i> Talhão Vale <span
+                                    class="text-sm font-normal text-gray-500">(Milho)</span></h3>
+                            <span class="text-xs bg-blue-100 text-blue-700 font-bold px-2 py-1 rounded uppercase"><i
+                                    class="fas fa-info-circle"></i> Ação Preventiva</span>
+                        </header>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-6 mb-6" id="sensores-grid-vale">
+                            <article
+                                class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-between relative overflow-hidden">
+                                <div class="absolute top-0 right-0 w-2 h-full bg-green-500"></div>
+                                <header class="flex items-center justify-between mb-4">
+                                    <hgroup class="flex items-center gap-2"><i
+                                            class="fas fa-temperature-high text-green-500 text-xl"></i>
+                                        <h3 class="text-xs font-bold text-gray-500 uppercase">Temp. Solo</h3>
+                                    </hgroup>
+                                    <span
+                                        class="text-[10px] font-bold text-green-600 px-2 py-1 bg-green-50 rounded-full uppercase tracking-wider mr-3">Ideal</span>
+                                </header>
+                                <p class="text-4xl font-bold text-gray-800">22<span
+                                        class="text-lg text-gray-500">°C</span></p>
+                                <footer class="mt-3">
+                                    <p class="text-[10px] text-gray-400 font-mono mb-1">MAC: F9:2A:11</p>
+                                    <p class="text-xs text-green-600 font-medium">Temperatura excelente.</p>
+                                </footer>
+                            </article>
+                            <article
+                                class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 flex flex-col justify-between relative overflow-hidden">
+                                <div class="absolute top-0 right-0 w-2 h-full bg-green-500"></div>
+                                <header class="flex items-center justify-between mb-4">
+                                    <hgroup class="flex items-center gap-2"><i
+                                            class="fas fa-water text-blue-500 text-xl"></i>
+                                        <h3 class="text-xs font-bold text-gray-500 uppercase">Umidade Solo</h3>
+                                    </hgroup>
+                                    <span
+                                        class="text-[10px] font-bold text-green-600 px-2 py-1 bg-green-50 rounded-full uppercase tracking-wider mr-3">Ideal</span>
+                                </header>
+                                <p class="text-4xl font-bold text-gray-800">75<span
+                                        class="text-lg text-gray-500">%</span></p>
+                                <footer class="mt-3"><meter value="75" min="0" max="100" low="30" high="80" optimum="60"
+                                        class="w-full h-2 rounded-full overflow-hidden block [&::-webkit-meter-optimum-value]:bg-green-500"
+                                        title="Nível de Umidade"></meter>
+                                    <p class="text-[10px] text-gray-400 font-mono mt-2 mb-1">MAC: F9:2A:12</p>
+                                    <p class="text-xs text-green-600 font-medium">Capacidade de campo atingida.</p>
+                                </footer>
+                            </article>
+                            <article
+                                class="bg-white p-5 rounded-2xl shadow-sm border border-orange-100 flex flex-col justify-between relative overflow-hidden">
+                                <div class="absolute top-0 right-0 w-2 h-full bg-orange-400"></div>
+                                <header class="flex items-center justify-between mb-4">
+                                    <hgroup class="flex items-center gap-2"><i
+                                            class="fas fa-bolt text-orange-400 text-xl"></i>
+                                        <h3 class="text-xs font-bold text-gray-500 uppercase">Condutividade (CE)</h3>
+                                    </hgroup>
+                                    <span
+                                        class="text-[10px] font-bold text-orange-600 px-2 py-1 bg-orange-50 rounded-full uppercase tracking-wider mr-3">Baixa</span>
+                                </header>
+                                <p class="text-4xl font-bold text-gray-800">210 <span
+                                        class="text-sm font-normal text-gray-500">mS/cm</span></p>
+                                <footer class="mt-3"><meter value="210" min="0" max="1500" low="400" high="1000"
+                                        optimum="600"
+                                        class="w-full h-2 rounded-full overflow-hidden block [&::-webkit-meter-optimum-value]:bg-orange-400"
+                                        title="Nível de Salinidade"></meter>
+                                    <p class="text-[10px] text-gray-400 font-mono mt-2 mb-1">MAC: F9:2A:13</p>
+                                    <p class="text-xs text-orange-600 font-bold">Falta de nutrientes diluídos.</p>
+                                </footer>
+                            </article>
                         </div>
-                        <div class="h-48 w-full relative">
-                            <canvas id="sensoresChart"></canvas>
-                        </div>
-                    </div>
+                        <!-- Gráfico Vale -->
+                        <article class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100 mb-6">
+                            <header class="flex justify-between items-center mb-4">
+                                <h3 class="font-semibold text-gray-800">Variação Climática e de Solo (Últimas 24h)</h3>
+                                <i class="fas fa-chart-line text-gray-400"></i>
+                            </header>
+                            <figure class="h-48 w-full relative m-0"><canvas id="sensoresChartVale"></canvas></figure>
+                        </article>
+                        <aside
+                            class="bg-blue-50 border-l-4 border-blue-500 p-5 rounded-r-xl shadow-sm flex items-start gap-4">
+                            <i class="fas fa-brain text-blue-800 text-2xl mt-1"></i>
+                            <article>
+                                <h4 class="font-bold text-blue-900 text-sm">Ação Sugerida (Inteligência AgroSynk)</h4>
+                                <p class="text-sm text-blue-800 mt-1">Excelente <strong>umidade (75%)</strong>, porém
+                                    <strong>salinidade muito baixa (210 mS/cm)</strong>. <br><br>👉
+                                    <strong>Recomendação:</strong> Solo pobre em nutrientes prontamente disponíveis.
+                                    Momento ideal para <strong>Fertirrigação</strong>.
+                                </p>
+                                <button onclick="navigate('nova-operacao')"
+                                    class="mt-3 bg-blue-600 text-white px-4 py-2 rounded-lg text-xs font-bold hover:bg-blue-700 transition shadow-sm"><i
+                                        class="fas fa-flask mr-1"></i> Agendar Adubação</button>
+                            </article>
+                        </aside>
+                    </section>
 
-                    <!-- Alertas Inteligentes (Categoria 7) -->
-                    <h3 class="font-bold text-gray-800 mb-3">Alertas Inteligentes</h3>
-                    <div class="space-y-3">
-                        <div class="bg-orange-50 border-l-4 border-orange-500 p-4 rounded-r-xl shadow-sm">
-                            <div class="flex items-start gap-3">
-                                <i class="fas fa-exclamation-triangle text-orange-500 mt-1"></i>
-                                <div>
-                                    <h4 class="font-bold text-orange-800 text-sm">Risco de Estresse Hídrico</h4>
-                                    <p class="text-xs text-orange-600 mt-1">Humidade do solo no Talhão Norte desceu
-                                        abaixo de 30%. Recomendada irrigação imediata.</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="bg-brandLight border-l-4 border-brand p-4 rounded-r-xl shadow-sm">
-                            <div class="flex items-start gap-3">
-                                <i class="fas fa-info-circle text-brand mt-1"></i>
-                                <div>
-                                    <h4 class="font-bold text-brandDark text-sm">Janela de Aplicação Ideal</h4>
-                                    <p class="text-xs text-brandDark mt-1">Vento a 5km/h e temp. agradável. Condição
-                                        perfeita para pulverização nas próximas 4 horas.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
+                </section>
             </main>
 
             <!-- ========================================== -->
-            <!-- ECRÃ 6: EQUIPA (CATEGORIA 6)               -->
+            <!-- ECRÃ 10: NOVO SENSOR IOT                   -->
+            <!-- ========================================== -->
+            <main id="screen-novo-sensor" class="screen bg-white min-h-screen">
+                <header
+                    class="p-6 pb-4 flex items-center gap-4 sticky top-0 md:px-10 z-20 bg-white shadow-sm border-b border-gray-100">
+                    <button onclick="navigate('sensores')" class="text-gray-500 hover:text-brand text-lg"><i
+                            class="fas fa-arrow-left"></i></button>
+                    <hgroup>
+                        <h2 class="text-xl font-bold text-gray-800">Vincular Sensor Físico</h2>
+                        <p class="text-xs text-gray-500">Adicione o endereço MAC do equipamento</p>
+                    </hgroup>
+                </header>
+                <form id="form-sensor" class="p-6 md:p-10 space-y-6 max-w-3xl mx-auto" onsubmit="salvarSensor(event)">
+                    <div class="bg-blue-50 p-4 rounded-xl border border-blue-100 mb-6">
+                        <p class="text-xs text-blue-800"><i class="fas fa-microchip mr-1"></i> <strong>Como
+                                funciona?</strong> Cada talhão possui 3 módulos de leitura obrigatórios. Digite o
+                            Endereço MAC para vinculá-lo ao slot correto.</p>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">Instalado no Talhão *</label>
+                        <select id="sn-talhao" required
+                            class="w-full border border-gray-300 rounded-xl p-3 focus:ring-2 focus:ring-brand focus:border-brand outline-none bg-white transition-all dark:bg-slate-800 dark:border-slate-700 dark:text-white">
+                            <option value="norte">Talhão Norte</option>
+                            <option value="vale">Talhão Vale</option>
+                        </select>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Endereço MAC *</label>
+                            <div class="relative">
+                                <i class="fas fa-barcode absolute left-3 top-3.5 text-gray-400"></i>
+                                <input type="text" id="sn-id" required placeholder="Ex: A4:E5:7C:99:00"
+                                    class="w-full pl-10 border border-gray-300 rounded-xl p-3 focus:ring-2 focus:ring-brand focus:border-brand outline-none transition-all dark:bg-slate-800 dark:border-slate-700 dark:text-white uppercase font-mono">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Slot *</label>
+                            <select id="sn-tipo" required
+                                class="w-full border border-gray-300 rounded-xl p-3 focus:ring-2 focus:ring-brand focus:border-brand outline-none bg-white transition-all dark:bg-slate-800 dark:border-slate-700 dark:text-white">
+                                <option value="Temperatura">Temperatura do Solo</option>
+                                <option value="Umidade">Umidade do Solo</option>
+                                <option value="Condutividade">Condutividade Elétrica (CE)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="pt-6 pb-8">
+                        <button type="submit"
+                            class="w-full bg-brand text-white font-bold py-4 rounded-xl shadow-lg hover:bg-brandDark hover:shadow-xl transition-all flex items-center justify-center gap-2"><i
+                                class="fas fa-satellite-dish"></i> Sincronizar</button>
+                    </div>
+                </form>
+            </main>
+
+            <!-- ========================================== -->
+            <!-- ECRÃ 11: EQUIPA E COLABORADORES            -->
             <!-- ========================================== -->
             <main id="screen-equipe" class="screen bg-gray-50 min-h-screen">
-                <div
-                    class="p-6 pb-4 bg-white shadow-sm border-b border-gray-100 flex items-center justify-between sticky top-0 md:px-10 z-20">
-                    <div>
+                <header
+                    class="p-6 pb-4 bg-white shadow-sm border-b border-gray-100 flex flex-col md:flex-row md:items-center justify-between sticky top-0 md:px-10 z-20 gap-4">
+                    <hgroup>
                         <h2 class="text-xl font-bold text-gray-800">Equipa</h2>
-                        <p class="text-xs text-gray-500">Gestão de Colaboradores</p>
+                        <p class="text-xs text-gray-500">Gestão de Colaboradores Locais</p>
+                    </hgroup>
+                    <div class="flex items-center gap-3 w-full md:w-auto">
+                        <label class="text-xs font-bold text-gray-500 uppercase shrink-0">Talhão Atual:</label>
+                        <select id="equipe-talhao-select" onchange="mudarTalhaoContexto('equipe', this.value)"
+                            class="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-brand focus:border-brand block w-full md:w-auto p-2 outline-none dark:bg-slate-800 dark:border-slate-700 dark:text-white font-medium">
+                            <option value="todos">Todos (Geral)</option>
+                            <option value="norte">Talhão Norte</option>
+                            <option value="vale">Talhão Vale</option>
+                        </select>
+                        <button
+                            class="bg-brandLight text-brandDark px-3 py-2 rounded-lg text-sm font-semibold hover:bg-brand hover:text-white transition-colors shrink-0"
+                            onclick="abrirNovaEquipe()"><i class="fas fa-user-plus"></i> Nova</button>
                     </div>
-                    <button
-                        class="bg-brandLight text-brandDark px-3 py-1.5 rounded-lg text-sm font-semibold hover:bg-brand hover:text-white transition-colors"
-                        onclick="showToast('Funcionalidade de convite em breve!')">
-                        <i class="fas fa-user-plus mr-1"></i> Novo
-                    </button>
-                </div>
+                </header>
 
-                <div class="p-6 md:p-10 max-w-4xl mx-auto">
-                    <!-- Lista de Utilizadores -->
-                    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
-                        <div class="p-4 border-b border-gray-50 flex items-center justify-between bg-gray-50/50">
-                            <span class="text-xs font-bold text-gray-500 uppercase tracking-wider">Utilizador</span>
-                            <div class="flex gap-8 mr-2">
-                                <span class="text-xs font-bold text-gray-500 uppercase tracking-wider">Cargo</span>
-                                <span class="text-xs font-bold text-gray-500 uppercase tracking-wider">Ação</span>
-                            </div>
-                        </div>
-
-                        <!-- Utilizador 1 -->
-                        <div class="p-4 border-b border-gray-50 flex items-center justify-between">
-                            <div class="flex items-center gap-3">
-                                <div
-                                    class="w-10 h-10 rounded-full bg-brand text-white flex items-center justify-center font-bold text-sm">
-                                    N
+                <section id="conteudo-equipe" class="p-6 md:p-10 max-w-4xl mx-auto transition-opacity duration-300">
+                    <!-- Acesso Global -->
+                    <div data-talhao="todos" class="mb-10">
+                        <h3
+                            class="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2 border-b pb-2 dark:border-slate-700 dark:text-white">
+                            <i class="fas fa-globe text-brand"></i> Acesso Global
+                        </h3>
+                        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden"
+                            id="equipe-lista-todos">
+                            <header class="p-4 border-b border-gray-50 flex items-center justify-between bg-gray-50/50">
+                                <span
+                                    class="text-xs font-bold text-gray-500 uppercase tracking-wider">Colaborador</span>
+                                <div class="flex gap-8 mr-2"><span
+                                        class="text-xs font-bold text-gray-500 uppercase tracking-wider">Cargo
+                                        Local</span><span
+                                        class="text-xs font-bold text-gray-500 uppercase tracking-wider hidden md:block">Ação</span>
                                 </div>
-                                <div>
-                                    <p class="text-sm font-bold text-gray-800">Newton Thomaz</p>
-                                    <p class="text-xs text-gray-500">newton@gmail.com</p>
+                            </header>
+                            <article class="p-4 border-b border-gray-50 flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div
+                                        class="w-10 h-10 rounded-full bg-brand text-white flex items-center justify-center font-bold text-sm">
+                                        N</div>
+                                    <div>
+                                        <p class="text-sm font-bold text-gray-800">Newton Thomaz</p>
+                                        <p class="text-xs text-gray-500">Proprietário (Acesso Global)</p>
+                                    </div>
                                 </div>
-                            </div>
-                            <div class="flex items-center gap-4">
-                                <span class="text-xs font-bold text-brand">ROOT</span>
-                                <button class="text-gray-300 cursor-not-allowed" disabled><i
-                                        class="fas fa-trash"></i></button>
-                            </div>
-                        </div>
-
-                        <!-- Utilizador 2 -->
-                        <div class="p-4 border-b border-gray-50 flex items-center justify-between">
-                            <div class="flex items-center gap-3">
-                                <div
-                                    class="w-10 h-10 rounded-full bg-blue-500 text-white flex items-center justify-center font-bold text-sm">
-                                    JP
-                                </div>
-                                <div>
-                                    <p class="text-sm font-bold text-gray-800">João Pedro</p>
-                                    <p class="text-xs text-gray-500">joao.pedro@email.com</p>
-                                </div>
-                            </div>
-                            <div class="flex items-center gap-4">
-                                <select class="text-xs font-bold text-gray-600 bg-transparent outline-none">
-                                    <option>ADMIN</option>
-                                    <option>VIEW</option>
-                                </select>
-                                <button class="text-red-400 hover:text-red-600 transition"
-                                    onclick="showToast('Utilizador removido', 'success')"><i
-                                        class="fas fa-trash"></i></button>
-                            </div>
+                                <div class="flex items-center gap-4"><span
+                                        class="text-xs font-bold text-brand w-16 text-right">ROOT</span><button
+                                        class="text-gray-300 cursor-not-allowed hidden md:block w-4" disabled><i
+                                            class="fas fa-trash"></i></button></div>
+                            </article>
                         </div>
                     </div>
-                </div>
+
+                    <!-- Talhão Norte -->
+                    <div data-talhao="norte" class="mb-10">
+                        <h3
+                            class="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2 border-b pb-2 dark:border-slate-700 dark:text-white">
+                            <i class="fas fa-map-marker-alt text-brand"></i> Talhão Norte
+                        </h3>
+                        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden"
+                            id="equipe-lista-norte">
+                            <article class="p-4 border-b border-gray-50 flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div
+                                        class="w-10 h-10 rounded-full bg-blue-500 text-white flex items-center justify-center font-bold text-sm">
+                                        JP</div>
+                                    <div>
+                                        <p class="text-sm font-bold text-gray-800">João Pedro</p>
+                                        <p class="text-xs text-gray-500">Tratorista / Operador</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <select
+                                        class="text-xs font-bold text-gray-600 bg-transparent outline-none w-16 text-right">
+                                        <option>OPERADOR</option>
+                                        <option>ADMIN</option>
+                                        <option>VIEW</option>
+                                    </select>
+                                    <button
+                                        class="text-red-400 hover:text-red-600 transition hidden md:block w-4 text-center"
+                                        onclick="showToast('Permissão local revogada', 'success')"><i
+                                            class="fas fa-trash"></i></button>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+
+                    <!-- Talhão Vale -->
+                    <div data-talhao="vale" class="mb-10">
+                        <h3
+                            class="text-lg font-bold text-gray-800 mb-4 flex items-center gap-2 border-b pb-2 dark:border-slate-700 dark:text-white">
+                            <i class="fas fa-map-marker-alt text-brand"></i> Talhão Vale
+                        </h3>
+                        <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden"
+                            id="equipe-lista-vale">
+                            <article class="p-4 border-b border-gray-50 flex items-center justify-between">
+                                <div class="flex items-center gap-3">
+                                    <div
+                                        class="w-10 h-10 rounded-full bg-purple-500 text-white flex items-center justify-center font-bold text-sm">
+                                        MA</div>
+                                    <div>
+                                        <p class="text-sm font-bold text-gray-800">Marcos Antônio</p>
+                                        <p class="text-xs text-gray-500">Agrônomo Responsável</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <select
+                                        class="text-xs font-bold text-gray-600 bg-transparent outline-none w-16 text-right">
+                                        <option>ADMIN</option>
+                                        <option>OPERADOR</option>
+                                        <option>VIEW</option>
+                                    </select>
+                                    <button
+                                        class="text-red-400 hover:text-red-600 transition hidden md:block w-4 text-center"
+                                        onclick="showToast('Permissão local revogada', 'success')"><i
+                                            class="fas fa-trash"></i></button>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </section>
             </main>
 
             <!-- ========================================== -->
-            <!-- ECRÃ 7: CONFIGURAÇÕES                      -->
+            <!-- ECRÃ 12: NOVA EQUIPA (COLABORADOR)         -->
+            <!-- ========================================== -->
+            <main id="screen-nova-equipe" class="screen bg-white min-h-screen">
+                <header
+                    class="p-6 pb-4 flex items-center gap-4 sticky top-0 md:px-10 z-20 bg-white shadow-sm border-b border-gray-100">
+                    <button onclick="navigate('equipe')" class="text-gray-500 hover:text-brand text-lg"><i
+                            class="fas fa-arrow-left"></i></button>
+                    <hgroup>
+                        <h2 class="text-xl font-bold text-gray-800">Adicionar Colaborador</h2>
+                        <p class="text-xs text-gray-500">Conceda acesso a um talhão específico ou global</p>
+                    </hgroup>
+                </header>
+                <form id="form-equipe" class="p-6 md:p-10 space-y-6 max-w-3xl mx-auto" onsubmit="salvarEquipe(event)">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Nome Completo *</label>
+                            <div class="relative"><i
+                                    class="fas fa-user absolute left-3 top-3.5 text-gray-400"></i><input type="text"
+                                    id="eq-nome" required placeholder="Ex: Carlos Ferreira"
+                                    class="w-full pl-10 border border-gray-300 rounded-xl p-3 focus:ring-2 focus:ring-brand focus:border-brand outline-none transition-all dark:bg-slate-800 dark:border-slate-700 dark:text-white">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">E-mail *</label>
+                            <div class="relative"><i
+                                    class="fas fa-envelope absolute left-3 top-3.5 text-gray-400"></i><input
+                                    type="email" id="eq-email" required placeholder="carlos@email.com"
+                                    class="w-full pl-10 border border-gray-300 rounded-xl p-3 focus:ring-2 focus:ring-brand focus:border-brand outline-none transition-all dark:bg-slate-800 dark:border-slate-700 dark:text-white">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Nível de Acesso *</label>
+                            <select id="eq-permissao" required
+                                class="w-full border border-gray-300 rounded-xl p-3 focus:ring-2 focus:ring-brand focus:border-brand outline-none bg-white transition-all dark:bg-slate-800 dark:border-slate-700 dark:text-white">
+                                <option value="OPERADOR">OPERADOR (Registra operações)</option>
+                                <option value="ADMIN">ADMIN (Gerencia talhão e equipe)</option>
+                                <option value="VIEW">VIEW (Apenas visualização)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-gray-700 mb-2">Atribuir ao Talhão *</label>
+                            <select id="eq-talhao" required
+                                class="w-full border border-gray-300 rounded-xl p-3 focus:ring-2 focus:ring-brand focus:border-brand outline-none bg-white transition-all dark:bg-slate-800 dark:border-slate-700 dark:text-white">
+                                <option value="todos">Acesso Global (Todos os Talhões)</option>
+                                <option value="norte">Talhão Norte</option>
+                                <option value="vale">Talhão Vale</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="pt-6 pb-8">
+                        <button type="submit"
+                            class="w-full bg-brand text-white font-bold py-4 rounded-xl shadow-lg hover:bg-brandDark hover:shadow-xl transition-all flex items-center justify-center gap-2"><i
+                                class="fas fa-paper-plane"></i> Enviar Convite</button>
+                    </div>
+                </form>
+            </main>
+
+            <!-- ========================================== -->
+            <!-- ECRÃ 13: CONFIGURAÇÕES                     -->
             <!-- ========================================== -->
             <main id="screen-configuracoes" class="screen bg-gray-50 min-h-screen">
-                <div class="p-6 pb-4 bg-brand shadow-sm sticky top-0 md:px-10 z-20">
+                <header class="p-6 pb-4 bg-brand shadow-sm sticky top-0 md:px-10 z-20">
                     <h2 class="text-xl font-bold text-white">Configurações</h2>
-                </div>
+                </header>
 
-                <div class="p-6 md:p-10 space-y-6 max-w-3xl mx-auto">
-                    <!-- Secção: Geral -->
-                    <div>
+                <section class="p-6 md:p-10 space-y-6 max-w-3xl mx-auto">
+                    <article>
                         <h3 class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-3 ml-2">Geral</h3>
                         <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
                             <div class="p-4 border-b border-gray-50 flex justify-between items-center">
-                                <div class="flex items-center gap-3">
-                                    <i class="fas fa-moon text-gray-400 w-5 text-center"></i>
-                                    <span class="text-sm font-medium text-gray-700">Modo Escuro</span>
-                                </div>
+                                <div class="flex items-center gap-3"><i
+                                        class="fas fa-moon text-gray-400 w-5 text-center"></i><span
+                                        class="text-sm font-medium text-gray-700">Modo Escuro</span></div>
                                 <label class="relative inline-flex items-center cursor-pointer">
                                     <input type="checkbox" id="dark-mode-toggle" class="sr-only peer"
                                         onchange="toggleDarkMode(this.checked)">
@@ -963,46 +1552,37 @@
                             </div>
                             <div
                                 class="p-4 border-b border-gray-50 flex justify-between items-center cursor-pointer hover:bg-gray-50">
-                                <div class="flex items-center gap-3">
-                                    <i class="fas fa-shield-alt text-gray-400 w-5 text-center"></i>
-                                    <span class="text-sm font-medium text-gray-700">Políticas de Privacidade</span>
-                                </div>
-                                <i class="fas fa-chevron-right text-gray-300 text-xs"></i>
-                            </div>
-                            <div class="p-4 flex justify-between items-center cursor-pointer hover:bg-gray-50">
-                                <div class="flex items-center gap-3">
-                                    <i class="fas fa-info-circle text-gray-400 w-5 text-center"></i>
-                                    <span class="text-sm font-medium text-gray-700">Sobre o App</span>
-                                </div>
+                                <div class="flex items-center gap-3"><i
+                                        class="fas fa-shield-alt text-gray-400 w-5 text-center"></i><span
+                                        class="text-sm font-medium text-gray-700">Políticas de Privacidade</span></div>
                                 <i class="fas fa-chevron-right text-gray-300 text-xs"></i>
                             </div>
                         </div>
-                    </div>
+                    </article>
 
-                    <!-- Secção: Gerir Talhões -->
-                    <div>
+                    <article>
                         <h3 class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-3 ml-2">Gerir Talhões
                             (Visibilidade)</h3>
                         <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
                             <div class="p-4 border-b border-gray-50 flex justify-between items-center">
-                                <div class="flex items-center gap-3">
-                                    <i class="fas fa-leaf text-brand w-5 text-center"></i>
-                                    <span class="text-sm font-medium text-gray-700">Talhão Norte</span>
-                                </div>
+                                <div class="flex items-center gap-3"><i
+                                        class="fas fa-leaf text-brand w-5 text-center"></i><span
+                                        class="text-sm font-medium text-gray-700">Talhão Norte</span></div>
                                 <label class="relative inline-flex items-center cursor-pointer">
-                                    <input type="checkbox" value="" class="sr-only peer" checked>
+                                    <input type="checkbox" class="sr-only peer" checked
+                                        onchange="toggleTalhaoVisibility('card-talhao-norte', this.checked)">
                                     <div
                                         class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand">
                                     </div>
                                 </label>
                             </div>
                             <div class="p-4 border-b border-gray-50 flex justify-between items-center">
-                                <div class="flex items-center gap-3">
-                                    <i class="fas fa-leaf text-brand w-5 text-center"></i>
-                                    <span class="text-sm font-medium text-gray-700">Talhão Vale</span>
-                                </div>
+                                <div class="flex items-center gap-3"><i
+                                        class="fas fa-leaf text-brand w-5 text-center"></i><span
+                                        class="text-sm font-medium text-gray-700">Talhão Vale</span></div>
                                 <label class="relative inline-flex items-center cursor-pointer">
-                                    <input type="checkbox" value="" class="sr-only peer" checked>
+                                    <input type="checkbox" class="sr-only peer" checked
+                                        onchange="toggleTalhaoVisibility('card-talhao-vale', this.checked)">
                                     <div
                                         class="w-11 h-6 bg-gray-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-brand">
                                     </div>
@@ -1011,68 +1591,70 @@
                         </div>
                         <p class="text-[10px] text-gray-400 mt-2 ml-2">Talhões desativados não aparecerão no ecrã
                             inicial.</p>
-                    </div>
+                    </article>
 
                     <button onclick="realizarLogout()"
-                        class="w-full bg-white border border-gray-200 text-gray-700 font-bold py-4 rounded-2xl shadow-sm hover:bg-gray-50 transition-all mt-4 flex items-center justify-center gap-2">
-                        <i class="fas fa-sign-out-alt"></i> Sair da Conta
-                    </button>
-                    <p class="text-center text-xs text-gray-400 mt-4">Versão 1.0.2</p>
-                </div>
+                        class="w-full bg-white border border-gray-200 text-gray-700 font-bold py-4 rounded-2xl shadow-sm hover:bg-gray-50 transition-all mt-4 flex items-center justify-center gap-2"><i
+                            class="fas fa-sign-out-alt"></i> Sair da Conta</button>
+                </section>
             </main>
 
             <!-- ========================================== -->
-            <!-- ECRÃ 8: NOTIFICAÇÕES                       -->
+            <!-- ECRÃ 14: NOTIFICAÇÕES                      -->
             <!-- ========================================== -->
             <main id="screen-notificacoes" class="screen bg-gray-50 min-h-screen">
-                <div
-                    class="p-6 pb-4 bg-white shadow-sm border-b border-gray-100 flex items-center gap-4 sticky top-0 md:px-10 z-20">
-                    <button onclick="navigate('dashboard')" class="text-gray-500 hover:text-brand text-lg">
-                        <i class="fas fa-arrow-left"></i>
-                    </button>
-                    <h2 class="text-xl font-bold text-gray-800">Notificações</h2>
-                </div>
+                <header class="pt-6 px-6 md:px-10 bg-white shadow-sm border-b border-gray-100 sticky top-0 z-20">
+                    <div class="flex items-start md:items-center justify-between gap-4 mb-4 flex-col md:flex-row">
+                        <div class="flex items-center gap-4">
+                            <button onclick="navigate('dashboard')" class="text-gray-500 hover:text-brand text-xl"><i
+                                    class="fas fa-arrow-left"></i></button>
+                            <hgroup>
+                                <h2 class="text-xl font-bold text-gray-800">Caixa de Entrada</h2>
+                                <p class="text-xs text-gray-500">Avisos agronômicos</p>
+                            </hgroup>
+                        </div>
+                        <button
+                            class="text-xs text-brand font-bold hover:underline bg-brandLight px-3 py-1.5 rounded-lg flex items-center gap-2"
+                            onclick="marcarTodasLidas()"><i class="fas fa-check-double"></i> Marcar lidas</button>
+                    </div>
+                    <nav class="flex gap-2 overflow-x-auto pb-4 scrollbar-hide">
+                        <button onclick="filtrarNotificacoes('todas')" id="btn-notif-todas"
+                            class="px-4 py-1.5 rounded-full text-xs font-bold bg-brand text-white shrink-0 transition-colors shadow-sm">Todas</button>
+                        <button onclick="filtrarNotificacoes('sensores')" id="btn-notif-sensores"
+                            class="px-4 py-1.5 rounded-full text-xs font-bold bg-gray-100 text-gray-600 hover:bg-gray-200 shrink-0 transition-colors dark:bg-slate-800 dark:text-gray-400">Sensores</button>
+                        <button onclick="filtrarNotificacoes('operacoes')" id="btn-notif-operacoes"
+                            class="px-4 py-1.5 rounded-full text-xs font-bold bg-gray-100 text-gray-600 hover:bg-gray-200 shrink-0 transition-colors dark:bg-slate-800 dark:text-gray-400">Operações</button>
+                    </nav>
+                </header>
 
-                <div class="p-6 md:p-10 space-y-3 max-w-3xl mx-auto">
-                    <!-- Notificação 1 -->
-                    <div class="bg-white p-4 rounded-xl shadow-sm border-l-4 border-orange-500 relative">
-                        <span class="absolute top-4 right-4 text-[10px] text-gray-400">Agora</span>
-                        <div class="flex items-start gap-3">
+                <section class="p-6 md:p-10 space-y-4 max-w-4xl mx-auto" id="lista-notificacoes">
+                    <article
+                        class="notif-item notif-sensores bg-white p-5 rounded-2xl shadow-sm border-l-4 border-red-500 relative ring-1 ring-red-100 cursor-pointer hover:bg-gray-50 transition"
+                        onclick="this.classList.remove('border-l-4', 'ring-1', 'ring-red-100'); this.querySelector('.bolinha-naolida').remove();">
+                        <div class="absolute top-5 right-5 flex items-center gap-2"><span
+                                class="bolinha-naolida w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse"></span><time
+                                class="text-[10px] text-gray-400 font-mono">Agora</time></div>
+                        <div class="flex items-start gap-4">
                             <div
-                                class="w-8 h-8 rounded-full bg-orange-50 text-orange-500 flex items-center justify-center shrink-0">
-                                <i class="fas fa-exclamation-triangle text-xs"></i>
+                                class="w-10 h-10 rounded-full bg-red-50 text-red-500 flex items-center justify-center shrink-0">
+                                <i class="fas fa-exclamation-triangle text-sm"></i>
                             </div>
-                            <div>
-                                <p class="font-bold text-gray-800 text-sm">Alerta de Humidade</p>
-                                <p class="text-xs text-gray-600 mt-1">O Talhão Norte atingiu níveis críticos de humidade
-                                    do solo (abaixo de 30%).</p>
+                            <div class="pr-12">
+                                <h4 class="font-bold text-gray-800 text-sm">Estresse Hídrico</h4>
+                                <p class="text-xs text-gray-600 mt-1.5 leading-relaxed">Talhão Norte atingiu níveis
+                                    críticos de umidade (22%).</p><button onclick="navigate('sensores')"
+                                    class="mt-3 text-xs font-bold text-red-600 hover:underline">Analisar dados
+                                    &rarr;</button>
                             </div>
                         </div>
-                    </div>
-
-                    <!-- Notificação 2 -->
-                    <div class="bg-white p-4 rounded-xl shadow-sm border-l-4 border-brand relative opacity-80">
-                        <span class="absolute top-4 right-4 text-[10px] text-gray-400">Há 2h</span>
-                        <div class="flex items-start gap-3">
-                            <div
-                                class="w-8 h-8 rounded-full bg-brandLight text-brand flex items-center justify-center shrink-0">
-                                <i class="fas fa-check text-xs"></i>
-                            </div>
-                            <div>
-                                <p class="font-bold text-gray-800 text-sm">Operação Concluída</p>
-                                <p class="text-xs text-gray-600 mt-1">A operação "Adubação de Base" foi finalizada por
-                                    Marcos no Talhão Vale.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                    </article>
+                </section>
             </main>
 
             <!-- Contentor de Toasts -->
             <div id="toast-container"></div>
 
         </div> <!-- FIM DO MAIN WRAPPER -->
-
     </div>
 
     <!-- LÓGICA DO SISTEMA -->
@@ -1081,314 +1663,198 @@
         function toggleMenu() {
             const sidebar = document.getElementById('sidebar');
             const overlay = document.getElementById('overlay');
-
             if (sidebar.classList.contains('sidebar-closed')) {
-                sidebar.classList.remove('sidebar-closed');
-                sidebar.classList.add('sidebar-open');
-                overlay.classList.remove('hidden');
-                setTimeout(() => overlay.classList.remove('opacity-0'), 10);
+                sidebar.classList.remove('sidebar-closed'); sidebar.classList.add('sidebar-open');
+                overlay.classList.remove('hidden'); setTimeout(() => overlay.classList.remove('opacity-0'), 10);
             } else {
-                sidebar.classList.remove('sidebar-open');
-                sidebar.classList.add('sidebar-closed');
-                overlay.classList.add('opacity-0');
-                setTimeout(() => overlay.classList.add('hidden'), 300);
+                sidebar.classList.remove('sidebar-open'); sidebar.classList.add('sidebar-closed');
+                overlay.classList.add('opacity-0'); setTimeout(() => overlay.classList.add('hidden'), 300);
             }
         }
 
-        let mapInitialized = false;
-        let map;
-        let marker;
-        let sensorChartInitialized = false;
+        let mapInitialized = false; let map; let marker; let sensorChartInitialized = false;
 
         function navigate(screenId) {
-            // Esconde todos
             document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
-            // Mostra o alvo
             document.getElementById('screen-' + screenId).classList.add('active');
 
-            // Controle de visibilidade do Header Principal e Sidebar
             const header = document.getElementById('main-header');
             const sidebar = document.getElementById('sidebar');
 
             if (screenId === 'login' || screenId === 'register') {
-                header.classList.add('hidden');
-                header.classList.remove('flex');
-                sidebar.classList.add('hidden');
-                sidebar.classList.remove('flex');
+                header.classList.add('hidden'); header.classList.remove('flex');
+                sidebar.classList.add('hidden'); sidebar.classList.remove('flex');
             } else {
-                header.classList.remove('hidden');
-                header.classList.add('flex');
-                sidebar.classList.remove('hidden');
-                sidebar.classList.add('flex');
+                header.classList.remove('hidden'); header.classList.add('flex');
+                sidebar.classList.remove('hidden'); sidebar.classList.add('flex');
             }
 
-            // Atualiza menu lateral ativo
             document.querySelectorAll('.nav-link').forEach(link => {
                 if (link.dataset.target === screenId) {
-                    link.classList.remove('text-brandLight', 'hover:bg-brandDark');
-                    link.classList.add('bg-brandDark', 'text-white');
+                    link.classList.remove('text-brandLight', 'hover:bg-brandDark'); link.classList.add('bg-brandDark', 'text-white');
                 } else {
-                    link.classList.add('text-brandLight', 'hover:bg-brandDark');
-                    link.classList.remove('bg-brandDark', 'text-white');
+                    link.classList.add('text-brandLight', 'hover:bg-brandDark'); link.classList.remove('bg-brandDark', 'text-white');
                 }
             });
 
-            // Inicializa mapa se for o ecrã
-            if (screenId === 'novo-talhao' && !mapInitialized) {
-                setTimeout(initMap, 100);
-            }
+            if (screenId === 'novo-talhao' && !mapInitialized) setTimeout(initMap, 100);
+            if (screenId === 'sensores' && !sensorChartInitialized) setTimeout(initSensorChart, 100);
+        }
 
-            // Inicializa gráfico de sensores se for o ecrã
-            if (screenId === 'sensores' && !sensorChartInitialized) {
-                setTimeout(initSensorChart, 100);
+        // --- NAVEGAÇÃO POR CONTEXTO (TALHÃO) ---
+        function abrirTelaComContexto(tela, idContexto) {
+            let selectId = '';
+            if (tela === 'operacoes') selectId = 'operacoes-talhao-select';
+            if (tela === 'sensores') selectId = 'sensor-talhao-select';
+            if (tela === 'equipe') selectId = 'equipe-talhao-select';
+
+            const selectEl = document.getElementById(selectId);
+            if (selectEl) {
+                let existeOpcao = Array.from(selectEl.options).some(opt => opt.value === idContexto);
+                if (existeOpcao) { selectEl.value = idContexto; }
+                else { selectEl.add(new Option("Talhão Novo", idContexto)); selectEl.value = idContexto; }
+                mudarTalhaoContexto(tela, idContexto, true);
+            }
+            navigate(tela);
+        }
+
+        function mudarTalhaoContexto(tela, valor, silently = false) {
+            const containerId = tela === 'operacoes' ? 'conteudo-operacoes' : tela === 'sensores' ? 'conteudo-sensores' : 'conteudo-equipe';
+            const container = document.getElementById(containerId);
+            if (container) {
+                container.style.opacity = '0.3';
+                setTimeout(() => {
+                    container.style.opacity = '1';
+                    const itens = container.querySelectorAll('[data-talhao]');
+                    itens.forEach(item => {
+                        if (valor === 'todos' || item.dataset.talhao === 'todos' || item.dataset.talhao === valor) item.classList.remove('hidden');
+                        else item.classList.add('hidden');
+                    });
+                    if (!silently) showToast(`Mostrando: ${valor === 'todos' ? 'Todos os Talhões' : 'Talhão ' + valor.charAt(0).toUpperCase() + valor.slice(1)}`);
+                }, 400);
             }
         }
 
-        // --- 2. SISTEMA DE LOGIN E VALIDAÇÃO ---
+        function abrirDetalhesTalhao(nome, cultura, area, solo, status, idContexto) {
+            document.getElementById('detalhe-nome').innerText = nome;
+            document.getElementById('detalhe-cultura').innerHTML = `<i class="fas fa-seedling text-brand mr-2"></i> ${cultura}`;
+            document.getElementById('detalhe-area').innerText = `${area} ha`;
+            document.getElementById('detalhe-solo').innerText = solo;
+            document.getElementById('detalhe-status').innerText = status;
+            document.getElementById('btn-context-operacoes').setAttribute('onclick', `abrirTelaComContexto('operacoes', '${idContexto}')`);
+            document.getElementById('btn-context-sensores').setAttribute('onclick', `abrirTelaComContexto('sensores', '${idContexto}')`);
+            document.getElementById('btn-context-equipe').setAttribute('onclick', `abrirTelaComContexto('equipe', '${idContexto}')`);
+            navigate('detalhes-talhao');
+        }
+
+        // --- 2. SISTEMA DE LOGIN ---
         function togglePassword(inputId, iconId) {
-            const input = document.getElementById(inputId);
-            const icon = document.getElementById(iconId);
-            if (input.type === "password") {
-                input.type = "text";
-                icon.classList.remove("fa-eye");
-                icon.classList.add("fa-eye-slash");
-            } else {
-                input.type = "password";
-                icon.classList.remove("fa-eye-slash");
-                icon.classList.add("fa-eye");
-            }
+            const input = document.getElementById(inputId); const icon = document.getElementById(iconId);
+            if (input.type === "password") { input.type = "text"; icon.classList.remove("fa-eye"); icon.classList.add("fa-eye-slash"); }
+            else { input.type = "password"; icon.classList.remove("fa-eye-slash"); icon.classList.add("fa-eye"); }
         }
+        function realizarLogin(e) { e.preventDefault(); showToast('Login efetuado com sucesso!'); setTimeout(() => navigate('dashboard'), 600); }
+        function realizarRegisto(e) { e.preventDefault(); showToast('Conta criada com sucesso!'); setTimeout(() => navigate('login'), 1000); }
+        function validarSenha() { document.getElementById('password-rules').classList.remove('hidden'); }
+        function realizarLogout() { showToast('Sessão terminada com sucesso.', 'success'); setTimeout(() => navigate('login'), 600); }
 
-        function realizarLogin(event) {
-            event.preventDefault();
-            // Simulação de autenticação rápida
-            showToast('Login efetuado com sucesso. Bem-vindo!');
-            setTimeout(() => {
-                navigate('dashboard');
-            }, 600);
-        }
-
-        function realizarRegisto(event) {
-            event.preventDefault();
-            const senha = document.getElementById('reg-senha').value;
-            const conf = document.getElementById('reg-senha-conf').value;
-
-            if (senha !== conf) {
-                showToast('As senhas não coincidem!', 'error');
-                return;
-            }
-            showToast('Conta criada com sucesso! Pode entrar.');
-            setTimeout(() => {
-                navigate('login');
-            }, 1000);
-        }
-
-        function validarSenha() {
-            const rulesBox = document.getElementById('password-rules');
-            rulesBox.classList.remove('hidden');
-
-            const p = document.getElementById('reg-senha').value;
-
-            const rules = [
-                { id: 'rule-len', regex: /.{8,}/ },
-                { id: 'rule-upper', regex: /[A-Z]/ },
-                { id: 'rule-lower', regex: /[a-z]/ },
-                { id: 'rule-num', regex: /[0-9]/ },
-                { id: 'rule-spec', regex: /[@#$%^&+=!]/ }
-            ];
-
-            rules.forEach(rule => {
-                const el = document.getElementById(rule.id);
-                const text = el.innerText.trim();
-
-                if (rule.regex.test(p)) {
-                    el.innerHTML = '<i class="fas fa-check text-green-400 w-3"></i> ' + text;
-                    el.classList.add('text-green-300');
-                    el.classList.remove('text-white/80');
-                } else {
-                    el.innerHTML = '<i class="fas fa-times text-red-400 w-3"></i> ' + text;
-                    el.classList.remove('text-green-300');
-                    el.classList.add('text-white/80');
-                }
-            });
-        }
-
-        function realizarLogout() {
-            showToast('Sessão terminada com sucesso.', 'success');
-            setTimeout(() => {
-                navigate('login');
-            }, 600);
-        }
-
-        // --- 3. SISTEMA DE NOTIFICAÇÕES ---
         function showToast(message, type = 'success') {
-            const container = document.getElementById('toast-container');
-            const toast = document.createElement('div');
-            toast.className = `toast ${type}`;
-            const icon = type === 'success' ? '<i class="fas fa-check-circle"></i>' : '<i class="fas fa-exclamation-circle"></i>';
-            toast.innerHTML = `${icon} <span>${message}</span>`;
+            const container = document.getElementById('toast-container'); const toast = document.createElement('div');
+            toast.className = `toast ${type}`; toast.innerHTML = `${type === 'success' ? '<i class="fas fa-check-circle"></i>' : '<i class="fas fa-exclamation-circle"></i>'} <span>${message}</span>`;
             container.appendChild(toast);
-            setTimeout(() => {
-                toast.style.animation = 'slideUp 0.3s ease reverse forwards';
-                setTimeout(() => toast.remove(), 300);
-            }, 3500);
+            setTimeout(() => { toast.style.animation = 'slideUp 0.3s ease reverse forwards'; setTimeout(() => toast.remove(), 300); }, 3500);
         }
 
-        // --- 3. FUNCIONALIDADE DO MAPA ---
-        function initMap() {
-            const defaultLat = -15.7801;
-            const defaultLng = -47.9292;
-            map = L.map('map').setView([defaultLat, defaultLng], 4);
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                attribution: '&copy; OpenStreetMap contributors'
-            }).addTo(map);
-
-            map.on('click', function (e) {
-                const lat = e.latlng.lat;
-                const lng = e.latlng.lng;
-                document.getElementById('t-lat').value = lat.toFixed(6);
-                document.getElementById('t-lng').value = lng.toFixed(6);
-                if (marker) marker.setLatLng(e.latlng);
-                else marker = L.marker(e.latlng).addTo(map);
+        // --- FUNCIONALIDADE DE NOTIFICAÇÕES ---
+        function filtrarNotificacoes(tipo) {
+            ['todas', 'sensores', 'operacoes', 'equipe'].forEach(t => {
+                const btn = document.getElementById(`btn-notif-${t}`);
+                if (btn) btn.className = t === tipo ? "px-4 py-1.5 rounded-full text-xs font-bold bg-brand text-white shrink-0 shadow-sm" : "px-4 py-1.5 rounded-full text-xs font-bold bg-gray-100 text-gray-600 hover:bg-gray-200 shrink-0 dark:bg-slate-800 dark:text-gray-400";
             });
-            setTimeout(() => { map.invalidateSize(); }, 300);
-            mapInitialized = true;
+            document.querySelectorAll('.notif-item').forEach(item => {
+                if (tipo === 'todas' || item.classList.contains(`notif-${tipo}`)) { item.style.display = 'block'; item.style.animation = 'fadeIn 0.3s ease'; }
+                else item.style.display = 'none';
+            });
+        }
+        function marcarTodasLidas() {
+            document.querySelectorAll('.bolinha-naolida').forEach(b => b.remove());
+            document.querySelectorAll('.notif-item.border-l-4').forEach(a => { a.classList.remove('border-l-4', 'ring-1', 'ring-red-100'); a.classList.add('border', 'border-gray-100'); });
+            showToast('Notificações lidas.');
         }
 
-        function salvarTalhao(event) {
-            event.preventDefault();
-            const nome = document.getElementById('t-nome').value;
-            const area = document.getElementById('t-area').value;
-            const cultura = document.getElementById('t-cultura').value || 'Não definida';
-            const solo = document.getElementById('t-solo').value || 'Não definido';
+        // --- FUNCIONALIDADE DE SALVAR (TALHÕES, OPERAÇÕES, EQUIPE, SENSORES) ---
+        function salvarTalhao(e) {
+            e.preventDefault();
+            const nome = document.getElementById('t-nome').value; const area = document.getElementById('t-area').value;
+            const cultura = document.getElementById('t-cultura').value || 'Não definida'; const solo = document.getElementById('t-solo').value || 'Não definido';
+            const idContexto = nome.toLowerCase().replace(/[^a-z0-9]/g, '-');
 
-            const lista = document.getElementById('lista-talhoes-container');
-            const novoCartao = document.createElement('div');
-            // Nota: Sem margem top para encaixar perfeitamente no novo sistema de Grid do Desktop
+            const novoCartao = document.createElement('article');
             novoCartao.className = "bg-white rounded-2xl p-5 shadow-sm border border-gray-100 hover:shadow-md transition-shadow cursor-pointer";
-            novoCartao.innerHTML = `
-                <div class="flex justify-between items-start mb-3">
-                    <div>
-                        <h3 class="font-bold text-lg text-gray-800">${nome}</h3>
-                        <p class="text-xs text-gray-500 mt-1"><i class="fas fa-map-marker-alt text-brand mr-1"></i> Adicionado agora</p>
-                    </div>
-                    <span class="bg-green-100 text-green-700 px-2 py-1 rounded-md text-xs font-bold uppercase">Ativo</span>
-                </div>
-                <div class="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-gray-50">
-                    <div>
-                        <p class="text-[10px] text-gray-400 uppercase font-semibold">Cultura</p>
-                        <p class="text-sm font-medium text-gray-700"><i class="fas fa-seedling text-brand mr-1"></i> ${cultura}</p>
-                    </div>
-                    <div>
-                        <p class="text-[10px] text-gray-400 uppercase font-semibold">Área / Solo</p>
-                        <p class="text-sm font-medium text-gray-700">${area} ha • ${solo}</p>
-                    </div>
-                </div>
-            `;
-            lista.prepend(novoCartao);
-            event.target.reset();
-            if (marker) map.removeLayer(marker);
-            document.getElementById('t-lat').value = '';
-            document.getElementById('t-lng').value = '';
-            showToast('Talhão registado com sucesso!');
-            navigate('talhoes');
+            novoCartao.setAttribute('onclick', `abrirDetalhesTalhao('${nome}', '${cultura}', '${area}', '${solo}', 'Ativo', '${idContexto}')`);
+            novoCartao.innerHTML = `<header class="flex justify-between items-start mb-3"><hgroup><h3 class="font-bold text-lg text-gray-800">${nome}</h3><p class="text-xs text-gray-500 mt-1">Adicionado agora</p></hgroup><span class="bg-green-100 text-green-700 px-2 py-1 rounded-md text-xs font-bold uppercase">Ativo</span></header><section class="grid grid-cols-2 gap-3 mt-4 pt-4 border-t border-gray-50"><div><p class="text-[10px] text-gray-400 uppercase font-semibold">Cultura</p><p class="text-sm font-medium text-gray-700">${cultura}</p></div><div><p class="text-[10px] text-gray-400 uppercase font-semibold">Área/Solo</p><p class="text-sm font-medium text-gray-700">${area} ha • ${solo}</p></div></section>`;
+            document.getElementById('lista-talhoes-container').prepend(novoCartao);
+
+            ['op-talhao', 'eq-talhao', 'sn-talhao', 'sensor-talhao-select'].forEach(id => { const el = document.getElementById(id); if (el) el.add(new Option(nome, idContexto)); });
+            e.target.reset(); showToast('Talhão registado!'); navigate('talhoes');
         }
 
-        // --- 4. GRÁFICOS ---
+        function abrirNovaOperacao() { document.getElementById('op-data').value = new Date().toISOString().slice(0, 16); navigate('nova-operacao'); }
+        function salvarOperacao(e) {
+            e.preventDefault();
+            const talhaoVal = document.getElementById('op-talhao').value; const tipo = document.getElementById('op-tipo').value;
+            let seccaoTalhao = document.querySelector(`#conteudo-operacoes div[data-talhao="${talhaoVal}"]`);
+            if (!seccaoTalhao) {
+                seccaoTalhao = document.createElement('div'); seccaoTalhao.setAttribute('data-talhao', talhaoVal); seccaoTalhao.className = 'mb-12';
+                seccaoTalhao.innerHTML = `<h3 class="text-lg font-bold text-gray-800 mb-6 border-b pb-2">Talhão Atualizado</h3><div class="relative" id="timeline-${talhaoVal}"></div>`;
+                document.getElementById('conteudo-operacoes').appendChild(seccaoTalhao);
+            }
+            seccaoTalhao.querySelector('.relative').insertAdjacentHTML('afterbegin', `<div class="timeline-item relative pl-12 mb-8"><div class="absolute left-0 top-1 w-10 h-10 rounded-full bg-brand text-white flex items-center justify-center z-10 shadow-sm"><i class="fas fa-check"></i></div><article class="bg-white p-4 rounded-xl shadow-sm border border-gray-100"><h3 class="font-bold text-gray-800">${tipo}</h3><p class="text-xs text-gray-500 mb-3">Registada agora</p></article></div>`);
+            e.target.reset(); showToast('Operação salva!'); navigate('operacoes');
+        }
+
+        function abrirNovaEquipe() { navigate('nova-equipe'); }
+        function salvarEquipe(e) { e.preventDefault(); e.target.reset(); showToast('Convite enviado!'); navigate('equipe'); }
+
+        function abrirNovoSensor() { navigate('novo-sensor'); }
+        function salvarSensor(e) { e.preventDefault(); e.target.reset(); showToast('Sensor vinculado e online!'); navigate('sensores'); }
+
+        // --- MAPA ---
+        function initMap() {
+            if (!mapInitialized) {
+                map = L.map('map').setView([-15.7801, -47.9292], 4);
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+                map.on('click', e => { document.getElementById('t-lat').value = e.latlng.lat.toFixed(6); document.getElementById('t-lng').value = e.latlng.lng.toFixed(6); if (marker) marker.setLatLng(e.latlng); else marker = L.marker(e.latlng).addTo(map); });
+                mapInitialized = true;
+            }
+            setTimeout(() => map.invalidateSize(), 300);
+        }
+
+        // --- GRÁFICOS (DASHBOARD E SENSORES) ---
         document.addEventListener('DOMContentLoaded', function () {
-            // Dashboard Chart
-            const ctx = document.getElementById('prodChart').getContext('2d');
-            new Chart(ctx, {
-                type: 'bar',
-                data: {
-                    labels: ['Talhão Norte', 'Talhão Vale', 'Novo Talhão'],
-                    datasets: [
-                        { label: 'Planeado', data: [65, 70, 60], backgroundColor: '#eef5e9', borderColor: '#7ab341', borderWidth: 1, borderRadius: 4 },
-                        { label: 'Realizado', data: [62, 75, 0], backgroundColor: '#7ab341', borderRadius: 4 }
-                    ]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8 } } },
-                    scales: { y: { beginAtZero: true, grid: { borderDash: [2, 4], color: '#f3f4f6' } }, x: { grid: { display: false } } }
-                }
-            });
+            const ctx = document.getElementById('prodChart');
+            if (ctx) {
+                new Chart(ctx.getContext('2d'), {
+                    type: 'bar',
+                    data: { labels: ['Norte (Soja)', 'Vale (Milho)'], datasets: [{ label: 'Meta', data: [65, 90], backgroundColor: '#eef5e9', borderColor: '#7ab341', borderWidth: 1 }, { label: 'Projeção', data: [62, 88], backgroundColor: '#7ab341' }] },
+                    options: { responsive: true, maintainAspectRatio: false }
+                });
+            }
         });
 
-        // Gráfico de Sensores (Linha)
         function initSensorChart() {
-            const ctx2 = document.getElementById('sensoresChart').getContext('2d');
-            new Chart(ctx2, {
-                type: 'line',
-                data: {
-                    labels: ['00:00', '04:00', '08:00', '12:00', '16:00', '20:00'],
-                    datasets: [
-                        {
-                            label: 'Temp (°C)',
-                            data: [20, 19, 23, 28, 27, 24],
-                            borderColor: '#f97316', // Laranja
-                            backgroundColor: 'rgba(249, 115, 22, 0.1)',
-                            borderWidth: 2,
-                            tension: 0.4,
-                            fill: true
-                        },
-                        {
-                            label: 'Humidade (%)',
-                            data: [80, 85, 75, 60, 62, 70],
-                            borderColor: '#3b82f6', // Azul
-                            borderWidth: 2,
-                            tension: 0.4
-                        }
-                    ]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { position: 'bottom', labels: { usePointStyle: true, boxWidth: 8 } } },
-                    scales: {
-                        y: { beginAtZero: false, grid: { borderDash: [2, 4] } },
-                        x: { grid: { display: false } }
-                    }
-                }
-            });
+            if (sensorChartInitialized) return;
+            const opt = { responsive: true, maintainAspectRatio: false };
+            const ctxNorte = document.getElementById('sensoresChartNorte');
+            if (ctxNorte) new Chart(ctxNorte.getContext('2d'), { type: 'line', data: { labels: ['00:00', '12:00', '20:00'], datasets: [{ label: 'Temp', data: [22, 30, 29], borderColor: '#f97316' }, { label: 'Umid', data: [35, 25, 23], borderColor: '#ef4444' }] }, options: opt });
+            const ctxVale = document.getElementById('sensoresChartVale');
+            if (ctxVale) new Chart(ctxVale.getContext('2d'), { type: 'line', data: { labels: ['00:00', '12:00', '20:00'], datasets: [{ label: 'Temp', data: [19, 23, 21], borderColor: '#22c55e' }, { label: 'Umid', data: [72, 68, 75], borderColor: '#3b82f6' }] }, options: opt });
             sensorChartInitialized = true;
         }
 
-        // --- 5. MODO ESCURO ---
-        const isThemeDark = localStorage.getItem('theme') === 'dark';
-        if (isThemeDark) {
-            document.documentElement.classList.add('dark');
-        }
-        Chart.defaults.color = isThemeDark ? '#cbd5e1' : '#64748b';
-
-        function toggleDarkMode(isDark) {
-            const htmlEl = document.documentElement;
-            if (isDark) {
-                htmlEl.classList.add('dark');
-                localStorage.setItem('theme', 'dark');
-            } else {
-                htmlEl.classList.remove('dark');
-                localStorage.setItem('theme', 'light');
-            }
-            updateChartsTheme(isDark);
-        }
-
-        function updateChartsTheme(isDark) {
-            Chart.defaults.color = isDark ? '#cbd5e1' : '#64748b';
-            for (let id in Chart.instances) {
-                const chart = Chart.instances[id];
-                if (chart.options.scales && chart.options.scales.y && chart.options.scales.y.grid) {
-                    chart.options.scales.y.grid.color = isDark ? '#334155' : '#f3f4f6';
-                }
-                chart.update();
-            }
-        }
-
-        document.addEventListener('DOMContentLoaded', () => {
-            const toggle = document.getElementById('dark-mode-toggle');
-            if (toggle) toggle.checked = isThemeDark;
-        });
+        // --- MODO ESCURO E VISIBILIDADE ---
+        function toggleDarkMode(isDark) { isDark ? document.documentElement.classList.add('dark') : document.documentElement.classList.remove('dark'); }
+        function toggleTalhaoVisibility(cardId, isVisible) { const c = document.getElementById(cardId); if (c) isVisible ? c.classList.remove('hidden') : c.classList.add('hidden'); }
     </script>
 </body>
 
